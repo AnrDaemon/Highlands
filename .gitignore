@@ -1,7 +1,7 @@
 # gradle
 .gradle
-build
-libs
+/build/
+/libs/
 
 # ForgeGradle
 /run
@@ -16,8 +16,8 @@ assets
 bin
 
 # intellij
-out
-*.idea
+/out/
+/.idea/
 *.iml
 *.iws
 *.ipr
@@ -26,10 +26,38 @@ out
 .nb-gradle/
 
 # minecraft
-saves
 mods
 stats
-config
 resourcepacks
 *.log*
+
+/.vscode/
+
+/eclipse/
+/bin/
+/config/
+/crash-reports/
+/logs/
 options.txt
+/saves/
+usernamecache.json
+banned-ips.json
+banned-players.json
+eula.txt
+ops.json
+server.properties
+servers.dat
+usercache.json
+whitelist.json
+*.bat
+*.DS_Store
+!gradlew.bat
+.factorypath
+addon.local.gradle
+addon.local.gradle.kts
+addon.late.local.gradle
+addon.late.local.gradle.kts
+layout.json
+
+# Kilo Code
+/.kilo/
