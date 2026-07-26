@@ -130,7 +130,7 @@ public class GenLayerHillsHL extends GenLayer
                     {
                         i2 = BiomeGenBase.savannaPlateau.biomeID;
                     }
-                    else if (suitableForSubBiome(k1, BiomeGenBase.mesaPlateau_F.biomeID))
+                    else if (canBiomesBeNeighbors(k1, BiomeGenBase.mesaPlateau_F.biomeID))
                     {
                         i2 = BiomeGenBase.mesa.biomeID;
                     }
@@ -170,22 +170,22 @@ public class GenLayerHillsHL extends GenLayer
                         int i3 = aint[j1 + 1 + (i1 + 1 + 1) * (par3 + 2)];
                         int j3 = 0;
 
-                        if (suitableForSubBiome(j2, k1))
+                        if (canBiomesBeNeighbors(j2, k1))
                         {
                             ++j3;
                         }
 
-                        if (suitableForSubBiome(k2, k1))
+                        if (canBiomesBeNeighbors(k2, k1))
                         {
                             ++j3;
                         }
 
-                        if (suitableForSubBiome(l2, k1))
+                        if (canBiomesBeNeighbors(l2, k1))
                         {
                             ++j3;
                         }
 
-                        if (suitableForSubBiome(i3, k1))
+                        if (canBiomesBeNeighbors(i3, k1))
                         {
                             ++j3;
                         }
@@ -260,5 +260,26 @@ public class GenLayerHillsHL extends GenLayer
     		return biomeID == HighlandsBiomes.ocean2.biomeID;
     	}
     	return false;
+    }
+
+    protected boolean canBiomesBeNeighbors(int id1, int id2) {
+        if (id1 == id2) {
+            return true;
+        } else if (id1 != BiomeGenBase.desert.biomeID
+                && id1 != BiomeGenBase.desertHills.biomeID) {
+            if (id1 != BiomeGenBase.icePlains.biomeID
+                    && id1 != BiomeGenBase.iceMountains.biomeID) {
+                return id2 != BiomeGenBase.desert.biomeID
+                        && id2 != BiomeGenBase.desertHills.biomeID
+                        && id2 != BiomeGenBase.icePlains.biomeID
+                        && id2 != BiomeGenBase.iceMountains.biomeID;
+            } else {
+                return id2 != BiomeGenBase.desert.biomeID
+                        && id2 != BiomeGenBase.desertHills.biomeID;
+            }
+        } else {
+            return id2 != BiomeGenBase.icePlains.biomeID
+                    && id2 != BiomeGenBase.iceMountains.biomeID;
+        }
     }
 }
