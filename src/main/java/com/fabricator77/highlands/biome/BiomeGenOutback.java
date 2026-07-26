@@ -20,28 +20,27 @@ public class BiomeGenOutback extends BiomeGenBaseHighlands
 
 	public BiomeGenOutback(int par1){
 		super(par1);
-		
+
 		int trees = 1;
 	    int grass = 10;
 	    int flowers = 0;
 	    this.theBiomeDecorator = new BiomeDecoratorHighlands(this, trees, grass, flowers);
-	    
+
 	    this.theBiomeDecorator.deadBushPerChunk = 40;
 	    this.theBiomeDecorator.cactiPerChunk = 4;
 	    this.setHeight(biomeHeight);
         this.temperature = 1.6F;
         this.rainfall = 0.1F;
-        
+
         this.topBlock = Blocks.sand;
-        this.topBlockMetadata = 1;
         this.fillerBlock = Blocks.sand;
-        
+
         this.spawnableCreatureList.clear();
         this.spawnableCreatureList.add(new SpawnListEntry(EntityChicken.class, 10, 4, 4));
-        
+
     }
 
-	
+
 
     /**
      * Gets a WorldGen appropriate for this biome.
@@ -50,7 +49,7 @@ public class BiomeGenOutback extends BiomeGenBaseHighlands
     {
         return new WorldGenHighlandsGroundcover(Blocks.tallgrass, 1, 2);
     }
-    
+
     @Override
     public WorldGenAbstractTree func_150567_a(Random par1Random)
     {
@@ -63,7 +62,7 @@ public class BiomeGenOutback extends BiomeGenBaseHighlands
 		this.theBiomeDecorator.decorateChunk(world, random, biome, x, z);
     	((BiomeDecoratorHighlands)this.theBiomeDecorator).genOreHighlands(world, random, x, z, 2, this.theBiomeDecorator.goldGen, 0, 32);
         ((BiomeDecoratorHighlands)this.theBiomeDecorator).genOreHighlands(world, random, x, z, 10, ((BiomeDecoratorHighlands)this.theBiomeDecorator).HLsand, 0, 64);
-        
+
         //the code for the random half grass
         /*
     	for(int i = 0; i < 16; i++){
@@ -88,27 +87,27 @@ public class BiomeGenOutback extends BiomeGenBaseHighlands
     		}
     	}
     	*/
-    	
-    	
+
+
     }
-    
+
     //TODO- could break all the things- has no @Override
     public int getBiomeFoliageColor(){
     	return 0xA6C968;
     }
-    
+
     @SideOnly(Side.CLIENT)
     @Override
     public int getBiomeGrassColor(int x, int y, int z)
     {
         return getModdedBiomeGrassColor(0xEEE980);
     }
-    
+
     public void genTerrainBlocks(World world, Random random, Block[] blocksArray, byte[] blocksMetadataArray, int p_150560_5_, int p_150560_6_, double p_150560_7_)
     {
         boolean flag = true;
         Block block = this.topBlock;
-        byte b0 = (byte)(this.topBlockMetadata & 255);
+        byte b0 = 1;
         Block block1 = this.fillerBlock;
         int k = -1;
         int l = (int)(p_150560_7_ / 3.0D + 3.0D + random.nextDouble() * 0.25D);
@@ -143,7 +142,7 @@ public class BiomeGenOutback extends BiomeGenBaseHighlands
                             else if (l1 >= 59 && l1 <= 64)
                             {
                                 block = this.topBlock;
-                                b0 = (byte)(this.topBlockMetadata & 255);
+                                b0 = 1;
                                 block1 = this.fillerBlock;
                             }
 
@@ -171,7 +170,7 @@ public class BiomeGenOutback extends BiomeGenBaseHighlands
                             {
                                 blocksArray[i2] = block1;
                                 // make fill metadata the same as topBlock
-                                b0 = (byte)(this.topBlockMetadata & 255);
+                                b0 = 1;
                                 blocksMetadataArray[i2] = b0;
                             }
                         }
@@ -180,7 +179,7 @@ public class BiomeGenOutback extends BiomeGenBaseHighlands
                             --k;
                             blocksArray[i2] = block1;
                             // make fill metadata the same as topBlock
-                            b0 = (byte)(this.topBlockMetadata & 255);
+                            b0 = 1;
                             blocksMetadataArray[i2] = b0;
                         }
                     }
@@ -193,10 +192,3 @@ public class BiomeGenOutback extends BiomeGenBaseHighlands
         }
     }
 }
-
-
-
-
-
-
-

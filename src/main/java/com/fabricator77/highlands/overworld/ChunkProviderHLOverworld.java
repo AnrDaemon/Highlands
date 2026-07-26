@@ -251,21 +251,21 @@ public class ChunkProviderHLOverworld implements IChunkProvider, IMWChunkProvide
         this.func_147424_a(par1, par2, ablock);
         this.biomesForGeneration = this.worldObj.getWorldChunkManager().loadBlockGeneratorData(this.biomesForGeneration, par1 * 16, par2 * 16, 16, 16);
         this.replaceBlocksForBiome(par1, par2, ablock, abyte, this.biomesForGeneration);
-        this.caveGenerator.generate(this, this.worldObj, par1, par2, ablock);
-        this.ravineGenerator.generate(this, this.worldObj, par1, par2, ablock);
+        this.caveGenerator.func_151539_a(this, this.worldObj, par1, par2, ablock);
+        this.ravineGenerator.func_151539_a(this, this.worldObj, par1, par2, ablock);
 
         if (this.mapFeaturesEnabled) {
             if (genMineshaft(this.worldObj.provider.dimensionId)) {
-                this.mineshaftGenerator.generate(this, this.worldObj, par1, par2, ablock);
+                this.mineshaftGenerator.func_151539_a(this, this.worldObj, par1, par2, ablock);
             }
             if (genVillages(this.worldObj.provider.dimensionId)) {
-                this.villageGenerator.generate(this, this.worldObj, par1, par2, ablock);
+                this.villageGenerator.func_151539_a(this, this.worldObj, par1, par2, ablock);
             }
             if (genStronghold(this.worldObj.provider.dimensionId)) {
-                this.strongholdGenerator.generate(this, this.worldObj, par1, par2, ablock);
+                this.strongholdGenerator.func_151539_a(this, this.worldObj, par1, par2, ablock);
             }
             if (genScatteredFeature(this.worldObj.provider.dimensionId)) {
-                this.scatteredFeatureGenerator.generate(this, this.worldObj, par1, par2, ablock);
+                this.scatteredFeatureGenerator.func_151539_a(this, this.worldObj, par1, par2, ablock);
             }
         }
 
@@ -306,8 +306,8 @@ public class ChunkProviderHLOverworld implements IChunkProvider, IMWChunkProvide
                 for (int l1 = -b0; l1 <= b0; ++l1) {
                     for (int i2 = -b0; i2 <= b0; ++i2) {
                         BiomeGenBase biomegenbase1 = this.biomesForGeneration[j1 + l1 + 2 + (k1 + i2 + 2) * 10];
-                        float f3 = biomegenbase1.minHeight;
-                        float f4 = biomegenbase1.maxHeight;
+                        float f3 = biomegenbase1.rootHeight;
+                        float f4 = biomegenbase1.heightVariation;
 
                         if (this.worldType == WorldType.AMPLIFIED && f3 > 0.0F) {
                             f3 = 1.0F + f3 * 2.0F;
@@ -316,7 +316,7 @@ public class ChunkProviderHLOverworld implements IChunkProvider, IMWChunkProvide
 
                         float f5 = this.field_147433_r[l1 + 2 + (i2 + 2) * 5] / (f3 + 2.0F);
 
-                        if (biomegenbase1.minHeight > biomegenbase.minHeight) {
+                        if (biomegenbase1.rootHeight > biomegenbase.rootHeight) {
                             f5 /= 2.0F;
                         }
 
@@ -468,7 +468,7 @@ public class ChunkProviderHLOverworld implements IChunkProvider, IMWChunkProvide
                     this.worldObj.setBlock(k1 + k, i2 - 1, l1 + l, Blocks.ice, 0, 2);
                 }
 
-                if (this.worldObj.canSnowAt(k1 + k, i2, l1 + l, true)) {
+                if (this.worldObj.canSnowAtBody(k1 + k, i2, l1 + l, true)) {
                     this.worldObj.setBlock(k1 + k, i2, l1 + l, Blocks.snow_layer, 0, 2);
                 }
             }
@@ -527,8 +527,8 @@ public class ChunkProviderHLOverworld implements IChunkProvider, IMWChunkProvide
     }
 
     @Override
-    public ChunkPosition findClosestStructure(World p_147416_1_, String p_147416_2_, int p_147416_3_, int p_147416_4_, int p_147416_5_) {
-        return "Stronghold".equals(p_147416_2_) && this.strongholdGenerator != null ? this.strongholdGenerator.getNearestInstance(p_147416_1_, p_147416_3_, p_147416_4_, p_147416_5_) : null;
+    public ChunkPosition func_147416_a(World p_147416_1_, String p_147416_2_, int p_147416_3_, int p_147416_4_, int p_147416_5_) {
+        return "Stronghold".equals(p_147416_2_) && this.strongholdGenerator != null ? this.strongholdGenerator.func_151545_a (p_147416_1_, p_147416_3_, p_147416_4_, p_147416_5_) : null;
     }
 
     public int getLoadedChunkCount() {
@@ -538,16 +538,16 @@ public class ChunkProviderHLOverworld implements IChunkProvider, IMWChunkProvide
     public void recreateStructures(int par1, int par2) {
         if (this.mapFeaturesEnabled) {
             if (genMineshaft(this.worldObj.provider.dimensionId)) {
-                this.mineshaftGenerator.generate(this, this.worldObj, par1, par2, (Block[]) null);
+                this.mineshaftGenerator.func_151539_a(this, this.worldObj, par1, par2, (Block[]) null);
             }
             if (genVillages(this.worldObj.provider.dimensionId)) {
-                this.villageGenerator.generate(this, this.worldObj, par1, par2, (Block[]) null);
+                this.villageGenerator.func_151539_a(this, this.worldObj, par1, par2, (Block[]) null);
             }
             if (genStronghold(this.worldObj.provider.dimensionId)) {
-                this.strongholdGenerator.generate(this, this.worldObj, par1, par2, (Block[]) null);
+                this.strongholdGenerator.func_151539_a(this, this.worldObj, par1, par2, (Block[]) null);
             }
             if (genScatteredFeature(this.worldObj.provider.dimensionId)) {
-                this.scatteredFeatureGenerator.generate(this, this.worldObj, par1, par2, (Block[]) null);
+                this.scatteredFeatureGenerator.func_151539_a(this, this.worldObj, par1, par2, (Block[]) null);
             }
         }
     }

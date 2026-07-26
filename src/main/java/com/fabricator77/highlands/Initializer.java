@@ -123,143 +123,143 @@ public class Initializer {
     public static void constructBlocks() {
         //Saplings
         HighlandsBlocks.acaciaSapling = new BlockHighlandsSapling(1).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_acaciaSapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_acaciaSapling");
         HighlandsBlocks.beechSapling = new BlockHighlandsSapling(6).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_beechSapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_beechSapling");
         HighlandsBlocks.canopySapling = new BlockHighlandsSapling(4).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_canopySapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_canopySapling");
         HighlandsBlocks.deadSapling = new BlockHighlandsSapling(7).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_deadSapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_deadSapling");
         HighlandsBlocks.greatOakSapling = new BlockHighlandsSapling(5).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_greatOakSapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_greatOakSapling");
         HighlandsBlocks.firSapling = new BlockHighlandsSapling(0).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_firSapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_firSapling");
         HighlandsBlocks.poplarSapling = new BlockHighlandsSapling(2).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_poplarSapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_poplarSapling");
         HighlandsBlocks.redwoodSapling = new BlockHighlandsSapling(3).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_redwoodSapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_redwoodSapling");
         HighlandsBlocks.evergreenBushSapling = new BlockHighlandsSapling(8).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_evgBushSapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_evgBushSapling");
         HighlandsBlocks.deciduousBushSapling = new BlockHighlandsSapling(9).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_decBushSapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_decBushSapling");
         HighlandsBlocks.palmSapling = new BlockHighlandsSapling(10).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_palmSapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_palmSapling");
         HighlandsBlocks.ironwoodSapling = new BlockHighlandsSapling(11).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_ironwoodSapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_ironwoodSapling");
         HighlandsBlocks.mangroveSapling = new BlockHighlandsSapling(12).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_mangroveSapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_mangroveSapling");
         HighlandsBlocks.ashSapling = new BlockHighlandsSapling(13).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_ashSapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_ashSapling");
         HighlandsBlocks.autumnOrangeSapling = new BlockHighlandsSapling(14).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_autumnOrangeSapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_autumnOrangeSapling");
         HighlandsBlocks.autumnYellowSapling = new BlockHighlandsSapling(15).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_autumnYellowSapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_autumnYellowSapling");
 
         HighlandsBlocks.japaneseMapleSapling = new BlockHighlandsSapling2(1).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_japaneseMapleSapling");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_japaneseMapleSapling");
 
         //Wood
         HighlandsBlocks.acaciaWood = new BlockHighlandsLog(1).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_acaciaWood");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_acaciaWood");
         HighlandsBlocks.canopyWood = new BlockHighlandsLog(4).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_canopyWood");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_canopyWood");
         HighlandsBlocks.firWood = new BlockHighlandsLog(0).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_firWood");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_firWood");
         HighlandsBlocks.poplarWood = new BlockHighlandsLog(2).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_poplarWood");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_poplarWood");
         HighlandsBlocks.redwoodWood = new BlockHighlandsLog(3).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_redwoodWood");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_redwoodWood");
         HighlandsBlocks.palmWood = new BlockHighlandsLog(10).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_palmWood");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_palmWood");
         HighlandsBlocks.ironWood = new BlockHighlandsLog(11).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_ironwoodWood");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_ironwoodWood");
         HighlandsBlocks.mangroveWood = new BlockHighlandsLog(12).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_mangroveWood");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_mangroveWood");
         HighlandsBlocks.ashWood = new BlockHighlandsLog(13).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_ashWood");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_ashWood");
 
         HighlandsBlocks.japaneseMapleWood = new BlockHighlandsLog2(1).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_japaneseMapleWood");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_japaneseMapleWood");
 
         //Leaves
         HighlandsBlocks.acaciaLeaves = new BlockHighlandsLeaves(1).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_acaciaLeaves");
+                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setBlockName("hl_acaciaLeaves");
         HighlandsBlocks.canopyLeaves = new BlockHighlandsLeaves(4).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_canopyLeaves");
+                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setBlockName("hl_canopyLeaves");
         HighlandsBlocks.firLeaves = new BlockHighlandsLeaves(0).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_firLeaves");
+                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setBlockName("hl_firLeaves");
         HighlandsBlocks.poplarLeaves = new BlockHighlandsLeaves(2).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_poplarLeaves");
+                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setBlockName("hl_poplarLeaves");
         HighlandsBlocks.redwoodLeaves = new BlockHighlandsLeaves(3).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_redwoodLeaves");
+                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setBlockName("hl_redwoodLeaves");
         HighlandsBlocks.palmLeaves = new BlockHighlandsLeaves(10).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_palmLeaves");
+                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setBlockName("hl_palmLeaves");
         HighlandsBlocks.ironwoodLeaves = new BlockHighlandsLeaves(11).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_ironwoodLeaves");
+                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setBlockName("hl_ironwoodLeaves");
         HighlandsBlocks.mangroveLeaves = new BlockHighlandsLeaves(12).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_mangroveLeaves");
+                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setBlockName("hl_mangroveLeaves");
         HighlandsBlocks.ashLeaves = new BlockHighlandsLeaves(13).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_ashLeaves");
+                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setBlockName("hl_ashLeaves");
         HighlandsBlocks.autumnYellowLeaves = new BlockHighlandsLeaves(14).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_autumnYellowLeaves");
+                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setBlockName("hl_autumnYellowLeaves");
         HighlandsBlocks.autumnOrangeLeaves = new BlockHighlandsLeaves(15).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_autumnOrangeLeaves");
+                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setBlockName("hl_autumnOrangeLeaves");
 
         HighlandsBlocks.japaneseMapleLeaves = new BlockHighlandsLeaves2(1).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_japaneseMapleLeaves");
+                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setBlockName("hl_japaneseMapleLeaves");
 
         //Plants
         HighlandsBlocks.blueFlower = new BlockHighlandsSmallPlants(0).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_blueFlower");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_blueFlower");
         HighlandsBlocks.leafyFern = new BlockHighlandsSmallPlants(1).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_leafyFern");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_leafyFern");
         HighlandsBlocks.whiteFlower = new BlockHighlandsSmallPlants(2).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_whiteFlower");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_whiteFlower");
         HighlandsBlocks.cattail = new BlockHighlandsSmallPlants(3).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_cattail");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_cattail");
         HighlandsBlocks.lavender = new BlockHighlandsSmallPlants(4).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_lavender");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_lavender");
         HighlandsBlocks.raspberryBush = new BlockHighlandsSmallPlants(5).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_raspberryBush");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_raspberryBush");
         HighlandsBlocks.blueberryBush = new BlockHighlandsSmallPlants(6).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_blueberryBush");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_blueberryBush");
         HighlandsBlocks.thornbush = new BlockHighlandsSmallPlants(7).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_thornbush");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_thornbush");
         HighlandsBlocks.cotton = new BlockHighlandsSmallPlants(8).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_cotton");
+                .setStepSound(Block.soundTypeGrass).setBlockName("hl_cotton");
 
         HighlandsBlocks.berries = new ItemHighlandsBerries().setUnlocalizedName("hl_berries");
         GameRegistry.registerItem(HighlandsBlocks.berries, "hl_berries");
 
-        HighlandsBlocks.cocoa2 = new BlockCocoaPlant2().setUnlocalizedName("hl_cocoa");
+        HighlandsBlocks.cocoa2 = new BlockCocoaPlant2().setBlockName("hl_cocoa");
         GameRegistry.registerBlock(HighlandsBlocks.cocoa2, "hl_cocoa");
 
         //Planks and stairs
         HighlandsBlocks.hlplanks = new BlockHighlandsPlanks().setHardness(2.0F).setResistance(5.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_woodPlanks");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_woodPlanks");
         GameRegistry.registerBlock(HighlandsBlocks.hlplanks, ItemBlockPlanks.class, "hl_woodPlanks");
 
         HighlandsBlocks.hlplankstairs0 = new BlockHighlandsStairs(HighlandsBlocks.hlplanks, 0).setHardness(2.0F).setResistance(5.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_woodStairs0");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_woodStairs0");
         registerBlock(HighlandsBlocks.hlplankstairs0, "Yellow Wood Stairs");
 
         HighlandsBlocks.hlplankstairs1 = new BlockHighlandsStairs(HighlandsBlocks.hlplanks, 1).setHardness(2.0F).setResistance(5.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_woodStairs1");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_woodStairs1");
         registerBlock(HighlandsBlocks.hlplankstairs1, "White Wood Stairs");
 
         HighlandsBlocks.hlplankstairs2 = new BlockHighlandsStairs(HighlandsBlocks.hlplanks, 2).setHardness(2.0F).setResistance(5.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_woodStairs2");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_woodStairs2");
         registerBlock(HighlandsBlocks.hlplankstairs2, "Red Wood Stairs");
 
         HighlandsBlocks.hlplankstairs3 = new BlockHighlandsStairs(HighlandsBlocks.hlplanks, 3).setHardness(2.0F).setResistance(5.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_woodStairs3");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_woodStairs3");
         registerBlock(HighlandsBlocks.hlplankstairs3, "Grey Wood Stairs");
 
         HighlandsBlocks.hlplankhalfdouble = new BlockHLPlankSlab(true, HighlandsBlocks.hlplanks).setHardness(2.0F).setResistance(5.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_woodSlabDouble");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_woodSlabDouble");
         GameRegistry.registerBlock(HighlandsBlocks.hlplankhalfdouble, ItemSlabPlanks.class, "hl_woodDoubleSlab");
         HighlandsBlocks.hlplankhalf = new BlockHLPlankSlab(false, HighlandsBlocks.hlplanks).setHardness(2.0F).setResistance(5.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_woodSlab");
+                .setStepSound(Block.soundTypeWood).setBlockName("hl_woodSlab");
         GameRegistry.registerBlock(HighlandsBlocks.hlplankhalf, ItemSlabPlanks.class, "hl_woodSlab");
 
         HighlandsBlocks.saplings = new Block[]{
@@ -477,7 +477,7 @@ public class Initializer {
          * and iron are common to China/Japan, so these would be best.
          */
         //TODO: Inland Volcano Biome
-        //TODO: replacement for 
+        //TODO: replacement for
 
         //improved ocean biome
         if (Config.ocean2ID > -1) {

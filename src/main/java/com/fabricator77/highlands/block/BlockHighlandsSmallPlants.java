@@ -53,7 +53,7 @@ public class BlockHighlandsSmallPlants extends BlockFlower implements IPlantable
     @Override
     public boolean onBlockActivated(World par1World, int par2, int par3, int par4, EntityPlayer player, int par6, float par7, float par8, float par9) {
         //TODO- all this ItemStack stuff, again, worries me
-        if (player.inventory.getCurrentItem() != null && player.inventory.getCurrentItem().getCurrentDurability() == 15 && player.inventory.getCurrentItem() == new ItemStack(Items.dye)) {
+        if (player.inventory.getCurrentItem() != null && player.inventory.getCurrentItem().getItemDamage() == 15 && player.inventory.getCurrentItem() == new ItemStack(Items.dye)) {
             Random rand = new Random();
             //adds random plants of same type to surrounding blocks
             new WorldGenSmallPlants(this, 10).generate(par1World, new Random(), par2, par3, par4);
@@ -117,7 +117,7 @@ public class BlockHighlandsSmallPlants extends BlockFlower implements IPlantable
     }
 
     @Override
-    public void registerIcons(IIconRegister par1IconRegister) {
+    public void registerBlockIcons(IIconRegister par1IconRegister) {
         this.blockIcon = par1IconRegister.registerIcon("Highlands:plant" + plantNames[plantType]);
     }
 

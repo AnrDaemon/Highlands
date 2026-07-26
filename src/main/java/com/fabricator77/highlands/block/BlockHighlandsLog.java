@@ -62,7 +62,7 @@ public class BlockHighlandsLog extends BlockLog implements IFactoryHarvestable {
 
     @Override
     public boolean onBlockActivated(World par1World, int par2, int par3, int par4, EntityPlayer player, int par6, float par7, float par8, float par9) {
-        if (player.inventory.getCurrentItem() != null && player.inventory.getCurrentItem().getCurrentDurability() == 3 && player.inventory.getCurrentItem() == new ItemStack(Items.dye)) {
+        if (player.inventory.getCurrentItem() != null && player.inventory.getCurrentItem().getItemDamage() == 3 && player.inventory.getCurrentItem() == new ItemStack(Items.dye)) {
             if (treeType == 10) {
                 //System.out.println("Log activated with Cocoa!");
 

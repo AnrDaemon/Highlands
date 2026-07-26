@@ -24,7 +24,7 @@ public class GenLayerHillsHL extends GenLayer
      */
     @Override
     public int[] getInts(int par1, int par2, int par3, int par4)
-    {    	
+    {
         int[] aint = this.parent.getInts(par1 - 1, par2 - 1, par3 + 2, par4 + 2);
         int[] aint1 = this.river.getInts(par1 - 1, par2 - 1, par3 + 2, par4 + 2);
         int[] aint2 = IntCache.getIntCache(par3 * par4);
@@ -37,7 +37,7 @@ public class GenLayerHillsHL extends GenLayer
                 int k1 = aint[j1 + 1 + (i1 + 1) * (par3 + 2)];
                 int l1 = aint1[j1 + 1 + (i1 + 1) * (par3 + 2)];
                 boolean flag = (l1 - 2) % 29 == 0;
-                
+
                 //BiomeGenBase biome2 = BiomeGenBase.getBiomeGenArray()[aint1[j1 + i1 * par3]];
                 //Logs.log(Level.INFO, "[Highlands] GenLayerRareBiomeHL input=" + biome2.biomeName);
 
@@ -137,10 +137,10 @@ public class GenLayerHillsHL extends GenLayer
                     // update to support multiple ocean and island biomes
                     else if ( (k1 == BiomeGenBase.deepOcean.biomeID || isHLOcean(k1)) && this.nextInt(4) == 0) // was 3
                     {
-                    	//islands                  	
+                    	//islands
                     	j2 = this.nextInt(islandBiomeIDs.length);
                     	i2 = islandBiomeIDs[j2];
-                    	
+
                     	flag = false; //crash fix ?
                     	//Logs.log(Level.ERROR, "GenLayerHillsHL.islandBiome="+i2);
                     }
@@ -205,17 +205,17 @@ public class GenLayerHillsHL extends GenLayer
 
         return aint2;
     }
-    
+
     private void setIslandBiomes () {
     	if (islandBiomeIDs != null) return;
-    	
+
     	int[] available = new int[8];
     	int total = 0;
-    	
+
     	if (BiomeGenBase.plains != null) { // original GenLayerHills biome
     		available[total] = BiomeGenBase.plains.biomeID;
         	total++;
-    	}    	
+    	}
         if (HighlandsBiomes.jungleIsland != null) {
         	available[total] = HighlandsBiomes.jungleIsland.biomeID;
         	total++;
@@ -244,7 +244,7 @@ public class GenLayerHillsHL extends GenLayer
         	available[total] = HighlandsBiomes.windyIsland.biomeID;
         	total++;
         }
-        
+
         islandBiomeIDs = new int[total];
         int counter = 0;
         for (int i=0; i<total; i++) {
@@ -254,7 +254,7 @@ public class GenLayerHillsHL extends GenLayer
         	}
         }
     }
-    
+
     private boolean isHLOcean(int biomeID){
     	if (HighlandsBiomes.ocean2 != null) {
     		return biomeID == HighlandsBiomes.ocean2.biomeID;

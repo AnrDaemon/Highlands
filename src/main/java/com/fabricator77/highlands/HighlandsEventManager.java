@@ -89,7 +89,7 @@ public class HighlandsEventManager {
 	// Prevents lakes from generating in Highlands worlds
 	@ForgeSubscribe
 	public void onDecorateLakes(Decorate e){
-		if(e.type == Decorate.EventType.LAKE && 
+		if(e.type == Decorate.EventType.LAKE &&
 				(e.world.provider.terrainType == HighlandsMain.HL || e.world.provider.terrainType == HighlandsMain.HLLB || HighlandsMain.highlandsInDefaultFlag)){
 			e.setResult(Event.Result.DENY);
 			//System.out.println("Stopped a tiny pond from generating");
@@ -120,7 +120,7 @@ public class HighlandsEventManager {
                 BlockHighlandsSapling sapling = (BlockHighlandsSapling) e.block;
                 e.setResult(Event.Result.ALLOW);
                 if (e.entityPlayer.capabilities.isCreativeMode) {
-                    sapling.growTree(e.world, e.x, e.y, e.z, rand);
+                    sapling.func_149878_d(e.world, e.x, e.y, e.z, rand);
                 } else {
                     sapling.updateTick(e.world, e.x, e.y, e.z, rand);
                 }

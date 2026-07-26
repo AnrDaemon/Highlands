@@ -28,7 +28,7 @@ public class BlockHighlandsPlanks extends Block
     	super(Material.wood);
         this.setCreativeTab(Highlands.tabHighlands);
     }
-    
+
     /**
      * From the specified side and block metadata retrieves the blocks texture. Args: side, metadata
      */
@@ -43,7 +43,7 @@ public class BlockHighlandsPlanks extends Block
 
         return this.iconArray[par2];
     }
-    
+
     /**
      * Determines the damage on the item the block drops. Used in cloth and wood.
      */
@@ -52,7 +52,7 @@ public class BlockHighlandsPlanks extends Block
     {
         return par1;
     }
-    
+
     /**
      * returns a list of blocks with the same ID, but different meta (eg: wood returns 4 blocks)
      */
@@ -66,14 +66,14 @@ public class BlockHighlandsPlanks extends Block
         par3List.add(new ItemStack(par1, 1, 3));
     }
 
-    
+
     /**
      * When this method is called, your block should register all the icons it needs with the given IconRegister. This
      * is the only chance you get to register icons.
      */
     @SideOnly(Side.CLIENT)
     @Override
-    public void registerIcons(IIconRegister par1IconRegister)
+    public void registerBlockIcons(IIconRegister par1IconRegister)
     {
         this.iconArray = new IIcon[woodType.length];
 

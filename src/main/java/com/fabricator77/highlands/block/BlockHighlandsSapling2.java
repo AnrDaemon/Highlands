@@ -71,7 +71,7 @@ public class BlockHighlandsSapling2 extends BlockHighlandsSapling implements IPl
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void registerIcons(IIconRegister par1IconRegister) {
+    public void registerBlockIcons(IIconRegister par1IconRegister) {
         this.blockIcon = par1IconRegister.registerIcon("Highlands:sapling" + treeNames[treeType]);
     }
 
@@ -130,7 +130,7 @@ public class BlockHighlandsSapling2 extends BlockHighlandsSapling implements IPl
 
             if (par1World.getBlockLightValue(par2, par3 + 1, par4) >= 9 && par5Random.nextInt(7) == 0) {
                 if (par1World.getBlockMetadata(par2, par3, par4) > growTimes[treeType]) {
-                    growTree(par1World, par2, par3, par4, par5Random);
+                    func_149878_d(par1World, par2, par3, par4, par5Random);
                 } else if (par1World.getBlockMetadata(par2, par3, par4) < 15) {
                     par1World.setBlock(par2, par3, par4, this, par1World.getBlockMetadata(par2, par3, par4) + 1, 2);
                 }
@@ -142,8 +142,8 @@ public class BlockHighlandsSapling2 extends BlockHighlandsSapling implements IPl
     public boolean onBlockActivated(World par1World, int par2, int par3, int par4, EntityPlayer player, int par6, float par7, float par8, float par9)
     {
     	//System.out.println("Sapling activated!  " + (player.inventory.getCurrentItem().getItemDamage()==15) + "  " + (player.inventory.getCurrentItem().itemID==Item.dyePowder.itemID));
-    	
-    	
+
+
 	    if(player.inventory.getCurrentItem() != null && player.inventory.getCurrentItem().getItemDamage()==15 && player.inventory.getCurrentItem().itemID==Item.dyePowder.itemID)
 	    {
 	    	if(player.capabilities.isCreativeMode == true)
@@ -158,7 +158,7 @@ public class BlockHighlandsSapling2 extends BlockHighlandsSapling implements IPl
                 }
 	    	}
 	    	else growTree(par1World,par2,par3,par4,new Random());
-	    	
+
 	    	//reduce bonemeal stack size by one
 	    	player.inventory.getCurrentItem().stackSize--;
 	    	}
@@ -168,7 +168,7 @@ public class BlockHighlandsSapling2 extends BlockHighlandsSapling implements IPl
     }
      */
     @Override
-    public void growTree(World par1World, int i, int j, int k, Random r) {
+    public void func_149878_d(World par1World, int i, int j, int k, Random r) {
         int meta = par1World.getBlockMetadata(i, j, k);
         boolean isTreeGrowSuccess = true;
         int[] treeWideSaplings = new int[4];
@@ -288,9 +288,9 @@ public class BlockHighlandsSapling2 extends BlockHighlandsSapling implements IPl
 //	public boolean canFertilizeBlock(World world, int x, int y, int z, FertilizerType fertilizerType) {
 //		return world.getBlockId(x,y,z) == blockID;
 //	}
-//
+// // IGrowable.fertilize
 //	@Override
-//	public boolean fertilize(World world, Random rand, int x, int y, int z, FertilizerType fertilizerType) {
+//	public boolean func_149853_b(World world, Random rand, int x, int y, int z, FertilizerType fertilizerType) {
 //		return this.growTree(world, x,y,z, rand);
 //	}
 //

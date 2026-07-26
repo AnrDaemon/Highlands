@@ -15,21 +15,21 @@ public class ItemBlockPlanks extends ItemBlock
         super(par1);
         setHasSubtypes(true);
     }
-    
+
     @Override
     public int getMetadata(int par1){
     	return par1;
     }
-    
+
 	@Override
 	public IIcon getIconFromDamage(int meta)
 	{
-		return blockInstance.getIcon(0, meta);
+		return Block.getBlockFromItem(this).getIcon(0, meta);
 	}
 	@Override
     public String getUnlocalizedName(ItemStack par1ItemStack)
     {
-        int metadata = MathHelper.clamp_int(par1ItemStack.getCurrentDurability(), 0, 15);
+        int metadata = MathHelper.clamp_int(par1ItemStack.getItemDamage(), 0, 15);
         if (metadata < 0 || metadata >= BlockHighlandsPlanks.woodType.length)
         {
             metadata = 0;

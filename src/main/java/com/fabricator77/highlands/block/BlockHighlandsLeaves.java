@@ -349,7 +349,7 @@ public class BlockHighlandsLeaves extends BlockLeavesBase implements IShearable,
 //    public ItemStack getPickBlock(MovingObjectPosition target, World world, int x, int y, int z)
 //    {
 //    	Block picked = target.
-//    	
+//
 //        if (target == Blocks.air)
 //        {
 //            return null;
@@ -385,7 +385,7 @@ public class BlockHighlandsLeaves extends BlockLeavesBase implements IShearable,
 //    public Icon getIconFallingLeaves(int metadata) {
 //        return textureFast/* Your default opaque (fast) texture for the given metadata. */;
 //    }
-//    
+//
 //    //BETTER LEAVES METHOD
 //    public float getSpawnChanceFallingLeaves(int metadata) {
 //
@@ -432,7 +432,7 @@ public class BlockHighlandsLeaves extends BlockLeavesBase implements IShearable,
      * register icons.
      */
     @Override
-    public void registerIcons(IIconRegister par1IconRegister) {
+    public void registerBlockIcons(IIconRegister par1IconRegister) {
         textureFancy = par1IconRegister.registerIcon("Highlands:leaves" + treeNames[treeType]);
         textureFast = par1IconRegister.registerIcon("Highlands:leaves" + treeNames[treeType] + "Fast");
     }

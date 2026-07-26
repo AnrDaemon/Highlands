@@ -13,9 +13,9 @@ public class BlockCocoaPlant2 extends BlockCocoa
     public BlockCocoaPlant2()
     {
         super();
-        this.setUnlocalizedName("cocoa");
+        this.setBlockName("cocoa");
     }
-    
+
     /**
      * Can this block stay at this position.  Similar to canPlaceBlockAt except gets checked often with plants.
      */
