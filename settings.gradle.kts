@@ -16,6 +16,17 @@ pluginManagement {
             url = uri("https://minecraftforge.net")
         }
 
+        exclusiveContent {
+            forRepository {
+                maven {
+                    url = uri("https://cursemaven.com")
+                }
+            }
+            filter {
+                includeGroup("curse.maven")
+            }
+        }
+
         gradlePluginPortal()
         mavenCentral()
         mavenLocal()

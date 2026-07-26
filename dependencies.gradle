@@ -35,4 +35,11 @@
  */
 dependencies {
     //runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.7.69-GTNH:dev")
+    compileOnly("com.github.GTNewHorizons:ForestryMC:4.9.22:dev") {transitive = false}
+    compileOnly('thaumcraft:Thaumcraft:1.7.10-4.2.3.5:dev') {transitive = false}
+    // compileOnly(rfg.deobf("curse.maven:multiworld-73312:2206225")) {transitive = false}
+    compileOnly(rfg.deobf("curse.maven:biomes-o-plenty-220318:2281726")) {transitive = false}
+    compileOnly(rfg.deobf("curse.maven:highlands-221226:2227924")) {transitive = false}
+    // compileOnly(rfg.deobf("curse.maven:minefactory-reloaded-66672:2366149")) {transitive = false}
+    compileOnly("curse.maven:minefactory-reloaded-66672:2366150") {transitive = false}
 }
