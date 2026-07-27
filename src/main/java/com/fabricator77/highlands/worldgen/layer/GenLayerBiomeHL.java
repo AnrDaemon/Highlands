@@ -1,12 +1,5 @@
 package com.fabricator77.highlands.worldgen.layer;
 
-import org.apache.logging.log4j.Level;
-
-import fabricator77.multiworld.api.biomeregistry.AdvancedBiomeRegistry;
-import com.fabricator77.highlands.Highlands;
-import com.fabricator77.highlands.Logs;
-import com.fabricator77.highlands.api.HighlandsBiomes;
-
 import net.minecraft.util.WeightedRandom;
 import net.minecraft.world.WorldType;
 import net.minecraft.world.biome.BiomeGenBase;
@@ -14,12 +7,20 @@ import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 import net.minecraftforge.common.BiomeManager.BiomeEntry;
 
+import org.apache.logging.log4j.Level;
+
+import com.fabricator77.highlands.Highlands;
+import com.fabricator77.highlands.Logs;
+import com.fabricator77.highlands.api.HighlandsBiomes;
+
+import fabricator77.multiworld.api.biomeregistry.AdvancedBiomeRegistry;
+
 public class GenLayerBiomeHL extends GenLayer {
 
     private BiomeEntry[] hotBiomes; // field_151623_c
     private BiomeEntry[] warmBiomes; // field_151621_d
     private BiomeEntry[] coolBiomes; // field_151622_e
-    private BiomeEntry[] iceBiomes;  // field_151620_f
+    private BiomeEntry[] iceBiomes; // field_151620_f
 
     public GenLayerBiomeHL(long par1, GenLayer par3GenLayer, WorldType par4WorldType) {
         super(par1);
@@ -102,6 +103,7 @@ public class GenLayerBiomeHL extends GenLayer {
         if (HighlandsBiomes.ocean2 != null && biomeID == HighlandsBiomes.ocean2.biomeID) {
             return true;
         }
-        return biomeID == BiomeGenBase.ocean.biomeID || biomeID == BiomeGenBase.deepOcean.biomeID || biomeID == BiomeGenBase.frozenOcean.biomeID;
+        return biomeID == BiomeGenBase.ocean.biomeID || biomeID == BiomeGenBase.deepOcean.biomeID
+            || biomeID == BiomeGenBase.frozenOcean.biomeID;
     }
 }

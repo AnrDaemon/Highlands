@@ -3,31 +3,9 @@ package com.fabricator77.highlands.block;
 import java.util.List;
 import java.util.Random;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
-import com.fabricator77.highlands.Highlands;
-import com.fabricator77.highlands.api.HighlandsBlocks;
-import com.fabricator77.highlands.worldgen.WorldGenAutumnTree;
-import com.fabricator77.highlands.worldgen.WorldGenHighlandsBigTree;
-import com.fabricator77.highlands.worldgen.WorldGenHighlandsShrub;
-import com.fabricator77.highlands.worldgen.WorldGenJapaneseMapleTree;
-import com.fabricator77.highlands.worldgen.WorldGenShrubbery;
-import com.fabricator77.highlands.worldgen.WorldGenTreeAcacia;
-import com.fabricator77.highlands.worldgen.WorldGenTreeAsh;
-import com.fabricator77.highlands.worldgen.WorldGenTreeCanopy;
-import com.fabricator77.highlands.worldgen.WorldGenTreeDiamondheart;
-import com.fabricator77.highlands.worldgen.WorldGenTreeFir;
-import com.fabricator77.highlands.worldgen.WorldGenTreeIronwood;
-import com.fabricator77.highlands.worldgen.WorldGenTreeMangrove;
-import com.fabricator77.highlands.worldgen.WorldGenTreePalm;
-import com.fabricator77.highlands.worldgen.WorldGenTreePoplar;
-import com.fabricator77.highlands.worldgen.WorldGenTreeRedwood;
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockSapling;
-import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -37,21 +15,24 @@ import net.minecraftforge.common.EnumPlantType;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.fabricator77.highlands.Highlands;
+import com.fabricator77.highlands.worldgen.WorldGenJapaneseMapleTree;
+import com.fabricator77.highlands.worldgen.WorldGenShrubbery;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 public class BlockHighlandsSapling2 extends BlockHighlandsSapling implements IPlantable {
 
     private int treeType;
 
-    private String[] treeNames
-            = {
-                "Hedge", // not used
-                "JapaneseMaple" // new
-            };
-
-    private int[] growTimes = {
-        0, 5
+    private String[] treeNames = { "Hedge", // not used
+        "JapaneseMaple" // new
     };
 
-    //private IIcon[] textures;
+    private int[] growTimes = { 0, 5 };
+
+    // private IIcon[] textures;
     /**
      * constructs a Highlands sapling
      *
@@ -66,7 +47,7 @@ public class BlockHighlandsSapling2 extends BlockHighlandsSapling implements IPl
         this.setCreativeTab(Highlands.tabHighlands);
         treeType = type;
 
-        //System.out.println("Highlands Saplings texture file: " + this.currentTexture);
+        // System.out.println("Highlands Saplings texture file: " + this.currentTexture);
     }
 
     @Override
@@ -101,8 +82,9 @@ public class BlockHighlandsSapling2 extends BlockHighlandsSapling implements IPl
      */
     public boolean canBlockStay(World par1World, int par2, int par3, int par4) {
         Block soil = par1World.getBlock(par2, par3 - 1, par4);
-        return (par1World.getFullBlockLightValue(par2, par3, par4) >= 8 || par1World.canBlockSeeTheSky(par2, par3, par4))
-                && (soil != null && isSoilGoodForSaplingType(soil, par1World, par2, par3, par4));
+        return (par1World.getFullBlockLightValue(par2, par3, par4) >= 8
+            || par1World.canBlockSeeTheSky(par2, par3, par4))
+            && (soil != null && isSoilGoodForSaplingType(soil, par1World, par2, par3, par4));
     }
 
     private boolean isSoilGoodForSaplingType(Block soil, World par1World, int par2, int par3, int par4) {
@@ -139,33 +121,33 @@ public class BlockHighlandsSapling2 extends BlockHighlandsSapling implements IPl
     }
 
     /*
-    public boolean onBlockActivated(World par1World, int par2, int par3, int par4, EntityPlayer player, int par6, float par7, float par8, float par9)
-    {
-    	//System.out.println("Sapling activated!  " + (player.inventory.getCurrentItem().getItemDamage()==15) + "  " + (player.inventory.getCurrentItem().itemID==Item.dyePowder.itemID));
-
-
-	    if(player.inventory.getCurrentItem() != null && player.inventory.getCurrentItem().getItemDamage()==15 && player.inventory.getCurrentItem().itemID==Item.dyePowder.itemID)
-	    {
-	    	if(player.capabilities.isCreativeMode == true)
-	    		growTree(par1World,par2,par3,par4,new Random());
-	    	else{
-	    	//increase metadata by one if it is not ready to grow yet
-	    	if(par1World.getBlockMetadata(par2, par3, par4) < growTimes[treeType]){
-	    		par1World.setBlock(par2, par3, par4, this.blockID, par1World.getBlockMetadata(par2, par3, par4)+1, 2);
-                if (!par1World.isRemote)
-                {
-                    par1World.playAuxSFX(2005, par2, par3, par4, 0);
-                }
-	    	}
-	    	else growTree(par1World,par2,par3,par4,new Random());
-
-	    	//reduce bonemeal stack size by one
-	    	player.inventory.getCurrentItem().stackSize--;
-	    	}
-	    	return true;
-	    }
-	    return false;
-    }
+     * public boolean onBlockActivated(World par1World, int par2, int par3, int par4, EntityPlayer player, int par6,
+     * float par7, float par8, float par9)
+     * {
+     * //System.out.println("Sapling activated!  " + (player.inventory.getCurrentItem().getItemDamage()==15) + "  " +
+     * (player.inventory.getCurrentItem().itemID==Item.dyePowder.itemID));
+     * if(player.inventory.getCurrentItem() != null && player.inventory.getCurrentItem().getItemDamage()==15 &&
+     * player.inventory.getCurrentItem().itemID==Item.dyePowder.itemID)
+     * {
+     * if(player.capabilities.isCreativeMode == true)
+     * growTree(par1World,par2,par3,par4,new Random());
+     * else{
+     * //increase metadata by one if it is not ready to grow yet
+     * if(par1World.getBlockMetadata(par2, par3, par4) < growTimes[treeType]){
+     * par1World.setBlock(par2, par3, par4, this.blockID, par1World.getBlockMetadata(par2, par3, par4)+1, 2);
+     * if (!par1World.isRemote)
+     * {
+     * par1World.playAuxSFX(2005, par2, par3, par4, 0);
+     * }
+     * }
+     * else growTree(par1World,par2,par3,par4,new Random());
+     * //reduce bonemeal stack size by one
+     * player.inventory.getCurrentItem().stackSize--;
+     * }
+     * return true;
+     * }
+     * return false;
+     * }
      */
     @Override
     public void func_149878_d(World par1World, int i, int j, int k, Random r) {
@@ -173,7 +155,7 @@ public class BlockHighlandsSapling2 extends BlockHighlandsSapling implements IPl
         boolean isTreeGrowSuccess = true;
         int[] treeWideSaplings = new int[4];
 
-        //find if nearby saplings are the same in a 2x2 square
+        // find if nearby saplings are the same in a 2x2 square
         boolean growWideTree = false;
         int[] xysw = growTreeWide(par1World, i, j, k);
         if (xysw != null) {
@@ -193,23 +175,28 @@ public class BlockHighlandsSapling2 extends BlockHighlandsSapling implements IPl
             par1World.setBlock(i, j, k, Blocks.air, 0, 2);
         }
 
-        //grow new tree in location based on type
+        // grow new tree in location based on type
         if (treeType == 0) {
             isTreeGrowSuccess = new WorldGenShrubbery(true).generate(par1World, r, i, j, k);
         }
         if (treeType == 1) {
             isTreeGrowSuccess = new WorldGenJapaneseMapleTree(8, 4, true).generate(par1World, r, i, j, k);
-        } //if(treeType == 1)isTreeGrowSuccess = new WorldGenTreeDiamondheart(70, 20, true).generate(par1World, r, i, j, k);
+        } // if(treeType == 1)isTreeGrowSuccess = new WorldGenTreeDiamondheart(70, 20, true).generate(par1World, r, i,
+          // j, k);
         /*
-    	if(growWideTree && !isTreeGrowSuccess){
-    		if(par1World.getBlockId(xysw[0], j, xysw[1]) == 0)par1World.setBlock(xysw[0], j, xysw[1], this.blockID, treeWideSaplings[0], 2);
-    		if(par1World.getBlockId(xysw[0]+1, j, xysw[1]) == 0)par1World.setBlock(xysw[0]+1, j, xysw[1], this.blockID, treeWideSaplings[1], 2);
-    		if(par1World.getBlockId(xysw[0], j, xysw[1]+1) == 0)par1World.setBlock(xysw[0], j, xysw[1]+1, this.blockID, treeWideSaplings[2], 2);
-    		if(par1World.getBlockId(xysw[0]+1, j, xysw[1]+1) == 0)par1World.setBlock(xysw[0]+1, j, xysw[1]+1, this.blockID, treeWideSaplings[3], 2);
-    	}
-    	else if(!growWideTree && !isTreeGrowSuccess){
-    		if(par1World.getBlockId(i, j, k) == 0)par1World.setBlock(i, j, k, this.blockID, meta, 2);
-    	}
+         * if(growWideTree && !isTreeGrowSuccess){
+         * if(par1World.getBlockId(xysw[0], j, xysw[1]) == 0)par1World.setBlock(xysw[0], j, xysw[1], this.blockID,
+         * treeWideSaplings[0], 2);
+         * if(par1World.getBlockId(xysw[0]+1, j, xysw[1]) == 0)par1World.setBlock(xysw[0]+1, j, xysw[1], this.blockID,
+         * treeWideSaplings[1], 2);
+         * if(par1World.getBlockId(xysw[0], j, xysw[1]+1) == 0)par1World.setBlock(xysw[0], j, xysw[1]+1, this.blockID,
+         * treeWideSaplings[2], 2);
+         * if(par1World.getBlockId(xysw[0]+1, j, xysw[1]+1) == 0)par1World.setBlock(xysw[0]+1, j, xysw[1]+1,
+         * this.blockID, treeWideSaplings[3], 2);
+         * }
+         * else if(!growWideTree && !isTreeGrowSuccess){
+         * if(par1World.getBlockId(i, j, k) == 0)par1World.setBlock(i, j, k, this.blockID, meta, 2);
+         * }
          */ else if (!isTreeGrowSuccess && replaceSapling) {
             if (par1World.isAirBlock(i, j, k)) {
                 par1World.setBlock(i, j, k, this, meta, 2);
@@ -217,30 +204,26 @@ public class BlockHighlandsSapling2 extends BlockHighlandsSapling implements IPl
         }
     }
 
-    //returns the x,y of the southwest sapling if there are four saplings of the same type
+    // returns the x,y of the southwest sapling if there are four saplings of the same type
     public int[] growTreeWide(World world, int i, int j, int k) {
-        if (world.getBlock(i + 1, j, k) == this
-                && world.getBlock(i, j, k + 1) == this
-                && world.getBlock(i + 1, j, k + 1) == this) {
-            return new int[]{i, k};
+        if (world.getBlock(i + 1, j, k) == this && world.getBlock(i, j, k + 1) == this
+            && world.getBlock(i + 1, j, k + 1) == this) {
+            return new int[] { i, k };
         }
         i--;
-        if (world.getBlock(i + 1, j, k) == this
-                && world.getBlock(i, j, k + 1) == this
-                && world.getBlock(i + 1, j, k + 1) == this) {
-            return new int[]{i, k};
+        if (world.getBlock(i + 1, j, k) == this && world.getBlock(i, j, k + 1) == this
+            && world.getBlock(i + 1, j, k + 1) == this) {
+            return new int[] { i, k };
         }
         k--;
-        if (world.getBlock(i + 1, j, k) == this
-                && world.getBlock(i, j, k + 1) == this
-                && world.getBlock(i + 1, j, k + 1) == this) {
-            return new int[]{i, k};
+        if (world.getBlock(i + 1, j, k) == this && world.getBlock(i, j, k + 1) == this
+            && world.getBlock(i + 1, j, k + 1) == this) {
+            return new int[] { i, k };
         }
         i++;
-        if (world.getBlock(i + 1, j, k) == this
-                && world.getBlock(i, j, k + 1) == this
-                && world.getBlock(i + 1, j, k + 1) == this) {
-            return new int[]{i, k};
+        if (world.getBlock(i + 1, j, k) == this && world.getBlock(i, j, k + 1) == this
+            && world.getBlock(i + 1, j, k + 1) == this) {
+            return new int[] { i, k };
         }
         return null;
     }
@@ -260,12 +243,12 @@ public class BlockHighlandsSapling2 extends BlockHighlandsSapling implements IPl
     /**
      * The type of render function that is called for this block
      */
-    //public int getRenderType()
-    //{
-    //    return 1;
-    //}
+    // public int getRenderType()
+    // {
+    // return 1;
+    // }
     public EnumPlantType getPlantType(World world, int x, int y, int z) {
-        //if(treeType == 12) return EnumPlantType.Water;
+        // if(treeType == 12) return EnumPlantType.Water;
         return EnumPlantType.Plains;
     }
 
@@ -277,38 +260,38 @@ public class BlockHighlandsSapling2 extends BlockHighlandsSapling implements IPl
         return metadata;
     }
 
-    //TODO- MFR is not 1.7.x yet
-//	//// MFR : IFactoryFertilizable
-//	@Override
-//	public int getFertilizableBlockId() {
-//		return blockID;
-//	}
-//
-//	@Override
-//	public boolean canFertilizeBlock(World world, int x, int y, int z, FertilizerType fertilizerType) {
-//		return world.getBlockId(x,y,z) == blockID;
-//	}
-// // IGrowable.fertilize
-//	@Override
-//	public boolean func_149853_b(World world, Random rand, int x, int y, int z, FertilizerType fertilizerType) {
-//		return this.growTree(world, x,y,z, rand);
-//	}
-//
-//	//// MFR : IFactoryPlantable
-//	@Override
-//	public int getSeedId() {
-//		return blockID;
-//	}
-//
-//	@Override
-//	public int getPlantedBlockId(World world, int x, int y, int z, ItemStack stack) {
-//		return blockID;
-//	}
-//
-//	@Override
-//	public int getPlantedBlockMetadata(World world, int x, int y, int z, ItemStack stack) {
-//		return 0;
-//	}
+    // TODO- MFR is not 1.7.x yet
+    // //// MFR : IFactoryFertilizable
+    // @Override
+    // public int getFertilizableBlockId() {
+    // return blockID;
+    // }
+    //
+    // @Override
+    // public boolean canFertilizeBlock(World world, int x, int y, int z, FertilizerType fertilizerType) {
+    // return world.getBlockId(x,y,z) == blockID;
+    // }
+    // // IGrowable.fertilize
+    // @Override
+    // public boolean func_149853_b(World world, Random rand, int x, int y, int z, FertilizerType fertilizerType) {
+    // return this.growTree(world, x,y,z, rand);
+    // }
+    //
+    // //// MFR : IFactoryPlantable
+    // @Override
+    // public int getSeedId() {
+    // return blockID;
+    // }
+    //
+    // @Override
+    // public int getPlantedBlockId(World world, int x, int y, int z, ItemStack stack) {
+    // return blockID;
+    // }
+    //
+    // @Override
+    // public int getPlantedBlockMetadata(World world, int x, int y, int z, ItemStack stack) {
+    // return 0;
+    // }
     public boolean isValidPosition(World world, int x, int y, int z, int meta) {
         // this crashes MC:
         // if (!isSoilGoodForSaplingType(block, world, x, y, z))

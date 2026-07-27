@@ -3,14 +3,6 @@ package com.fabricator77.highlands;
 import java.util.ArrayList;
 import java.util.Random;
 
-import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
-import com.fabricator77.highlands.api.HighlandsBiomes;
-import com.fabricator77.highlands.api.HighlandsBlocks;
-import com.fabricator77.highlands.block.BlockHighlandsSapling;
-
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -24,23 +16,32 @@ import net.minecraftforge.event.terraingen.PopulateChunkEvent.Populate;
 import net.minecraftforge.event.terraingen.WorldTypeEvent.BiomeSize;
 import net.minecraftforge.event.world.WorldEvent.Load;
 
+import com.fabricator77.highlands.api.HighlandsBiomes;
+import com.fabricator77.highlands.api.HighlandsBlocks;
+import com.fabricator77.highlands.block.BlockHighlandsSapling;
+
+import cpw.mods.fml.common.eventhandler.Event;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 public class HighlandsEventManager {
 
     private final Random rand = new Random();
 
-    //allows get wood achievement for Highlands woods
+    // allows get wood achievement for Highlands woods
     @SubscribeEvent
     public void onItemPickupWood(EntityItemPickupEvent e) {
         if (e.item.getEntityItem() == new ItemStack(HighlandsBlocks.acaciaWood)
-                || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.canopyWood)
-                || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.firWood)
-                || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.poplarWood)
-                || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.redwoodWood)
-                || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.palmWood)
-                || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.ironWood)
-                || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.mangroveWood)
-                || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.ashWood)
-                || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.japaneseMapleWood)) {
+            || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.canopyWood)
+            || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.firWood)
+            || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.poplarWood)
+            || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.redwoodWood)
+            || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.palmWood)
+            || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.ironWood)
+            || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.mangroveWood)
+            || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.ashWood)
+            || e.item.getEntityItem() == new ItemStack(HighlandsBlocks.japaneseMapleWood)) {
             e.entityPlayer.triggerAchievement(AchievementList.mineWood);
         }
     }
@@ -57,8 +58,8 @@ public class HighlandsEventManager {
         }
 
         // loads compatibility mob lists for all biomes
-        //if(HighlandsMain.mocreaturescomp)HighlandsCompatibilityManager.mobload_biomes();
-        //System.out.println(MapGenVillage.villageSpawnBiomes);
+        // if(HighlandsMain.mocreaturescomp)HighlandsCompatibilityManager.mobload_biomes();
+        // System.out.println(MapGenVillage.villageSpawnBiomes);
     }
 
     // Sets biome size for Highlands Large Biomes
@@ -75,35 +76,36 @@ public class HighlandsEventManager {
     // Initiates the new GenLayers
     /**
      * @SubscribeEvent public void
-     * onInitBiomeGenerators(WorldTypeEvent.InitBiomeGens event) { if
-     * (event.worldType instanceof IMWWorldType) { //event.newBiomeGens =
-     * TerrainGenInjector.assembleModdedBiomeGenerators(event.seed,
-     * event.worldType); // event.newBiomeGens =
-     * GenLayerBiomeHL.initializeAllBiomeGenerators(event.seed, event.worldType)
-     * } Logs.log(Level.INFO, "[Highlands]
-     * WorldTypeEvent.InitBiomeGens="+event.originalBiomeGens);
-     * event.newBiomeGens = event.originalBiomeGens;
-     * event.setResult(Result.ALLOW); }
+     *                 onInitBiomeGenerators(WorldTypeEvent.InitBiomeGens event) { if
+     *                 (event.worldType instanceof IMWWorldType) { //event.newBiomeGens =
+     *                 TerrainGenInjector.assembleModdedBiomeGenerators(event.seed,
+     *                 event.worldType); // event.newBiomeGens =
+     *                 GenLayerBiomeHL.initializeAllBiomeGenerators(event.seed, event.worldType)
+     *                 } Logs.log(Level.INFO, "[Highlands]
+     *                 WorldTypeEvent.InitBiomeGens="+event.originalBiomeGens);
+     *                 event.newBiomeGens = event.originalBiomeGens;
+     *                 event.setResult(Result.ALLOW); }
      */
     /*
-	// Prevents lakes from generating in Highlands worlds
-	@ForgeSubscribe
-	public void onDecorateLakes(Decorate e){
-		if(e.type == Decorate.EventType.LAKE &&
-				(e.world.provider.terrainType == HighlandsMain.HL || e.world.provider.terrainType == HighlandsMain.HLLB || HighlandsMain.highlandsInDefaultFlag)){
-			e.setResult(Event.Result.DENY);
-			//System.out.println("Stopped a tiny pond from generating");
-		}
-	}
+     * // Prevents lakes from generating in Highlands worlds
+     * @ForgeSubscribe
+     * public void onDecorateLakes(Decorate e){
+     * if(e.type == Decorate.EventType.LAKE &&
+     * (e.world.provider.terrainType == HighlandsMain.HL || e.world.provider.terrainType == HighlandsMain.HLLB ||
+     * HighlandsMain.highlandsInDefaultFlag)){
+     * e.setResult(Event.Result.DENY);
+     * //System.out.println("Stopped a tiny pond from generating");
+     * }
+     * }
      */
     // Prevents populate lakes from generating in Highlands worlds-
     // Biomes that don't decorate lakes actually won't have any.
     @SubscribeEvent
     public void onDecorateLakes2(Populate e) {
         if (e.type == Populate.EventType.LAKE
-                && (e.world.provider.terrainType == Highlands.HL || e.world.provider.terrainType == Highlands.HLLB)) {
+            && (e.world.provider.terrainType == Highlands.HL || e.world.provider.terrainType == Highlands.HLLB)) {
             e.setResult(Event.Result.DENY);
-            //System.out.println("Stopped a tiny pond from generating");
+            // System.out.println("Stopped a tiny pond from generating");
         }
     }
 
@@ -132,8 +134,11 @@ public class HighlandsEventManager {
     @SideOnly(Side.CLIENT)
     @SubscribeEvent
     public void onVillageSelectBlock(GetVillageBlockID event) {
-        if (event.biome != null && HighlandsBiomes.sahel != null && HighlandsBiomes.outback != null && BiomeGenBase.icePlains != null) {
-            if (event.biome.biomeName.equals(HighlandsBiomes.sahel.biomeName) || event.biome.biomeName.equals(HighlandsBiomes.outback.biomeName)) {
+        if (event.biome != null && HighlandsBiomes.sahel != null
+            && HighlandsBiomes.outback != null
+            && BiomeGenBase.icePlains != null) {
+            if (event.biome.biomeName.equals(HighlandsBiomes.sahel.biomeName)
+                || event.biome.biomeName.equals(HighlandsBiomes.outback.biomeName)) {
                 if (event.original == Blocks.log) {
                     event.replacement = Blocks.log;
                 }

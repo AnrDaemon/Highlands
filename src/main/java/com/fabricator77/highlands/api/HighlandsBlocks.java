@@ -5,14 +5,13 @@ import net.minecraft.item.Item;
 
 /*
  * Highlands Blocks - Highlands API
- * 
  * Only access this class in Post Initialization!
  * The values are populated during Highlands initialization.
  * Use this for adding recipes, etc.
  */
 public class HighlandsBlocks {
 
-    //Saplings
+    // Saplings
     public static Block firSapling;
     public static Block acaciaSapling;
     public static Block redwoodSapling;
@@ -32,7 +31,7 @@ public class HighlandsBlocks {
     public static Block japaneseMapleSapling;
     public static Block[] saplings;
 
-    //Woods
+    // Woods
     public static Block firWood;
     public static Block acaciaWood;
     public static Block redwoodWood;
@@ -45,7 +44,7 @@ public class HighlandsBlocks {
     public static Block japaneseMapleWood;
     public static Block[] logs;
 
-    //Leaves
+    // Leaves
     public static Block firLeaves;
     public static Block acaciaLeaves;
     public static Block redwoodLeaves;
@@ -60,7 +59,7 @@ public class HighlandsBlocks {
     public static Block japaneseMapleLeaves;
     public static Block[] leaves;
 
-    //small plants
+    // small plants
     public static Block blueFlower;
     public static Block leafyFern;
     public static Block lavender;
@@ -72,10 +71,10 @@ public class HighlandsBlocks {
     public static Block thornbush;
     public static Block[] plants;
 
-    //berries
+    // berries
     public static Item berries;
 
-    //new color planks
+    // new color planks
     public static Block hlplanks;
     public static Block hlplankstairs0;
     public static Block hlplankstairs1;
@@ -85,7 +84,7 @@ public class HighlandsBlocks {
     public static Block hlplankhalfdouble;
     public static Block[] planks;
 
-    //palm cocoa
+    // palm cocoa
     public static Block cocoa2;
 
 }

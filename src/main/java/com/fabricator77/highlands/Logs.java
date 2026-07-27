@@ -7,7 +7,8 @@ import cpw.mods.fml.common.FMLCommonHandler;
 
 public class Logs {
 
-    static Logger logger = (Logger) FMLCommonHandler.instance().getFMLLogger();
+    static Logger logger = (Logger) FMLCommonHandler.instance()
+        .getFMLLogger();
 
     public static void log(Level level, String msg) {
         logger.log(level, msg);

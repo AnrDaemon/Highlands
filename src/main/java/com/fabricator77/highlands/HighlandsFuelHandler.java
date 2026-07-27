@@ -1,9 +1,10 @@
 package com.fabricator77.highlands;
 
-import com.fabricator77.highlands.api.HighlandsBlocks;
-import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+
+import com.fabricator77.highlands.api.HighlandsBlocks;
+
 import cpw.mods.fml.common.IFuelHandler;
 
 public class HighlandsFuelHandler implements IFuelHandler {
@@ -12,7 +13,7 @@ public class HighlandsFuelHandler implements IFuelHandler {
 
         Item item = fuel.getItem();
 
-        //TODO- all this ItemStack stuff makes me worry...
+        // TODO- all this ItemStack stuff makes me worry...
         if (fuel == new ItemStack(HighlandsBlocks.firWood)) {
             return 300;
         }

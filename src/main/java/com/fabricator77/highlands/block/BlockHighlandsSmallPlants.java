@@ -1,14 +1,11 @@
 package com.fabricator77.highlands.block;
 
+import static net.minecraftforge.common.EnumPlantType.Plains;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
-import com.fabricator77.highlands.Highlands;
-import com.fabricator77.highlands.api.HighlandsBlocks;
-import com.fabricator77.highlands.worldgen.WorldGenSmallPlants;
 import net.minecraft.block.BlockFlower;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
@@ -24,23 +21,20 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 import net.minecraftforge.common.EnumPlantType;
 import net.minecraftforge.common.IPlantable;
-import static net.minecraftforge.common.EnumPlantType.*;
+
+import com.fabricator77.highlands.Highlands;
+import com.fabricator77.highlands.api.HighlandsBlocks;
+import com.fabricator77.highlands.worldgen.WorldGenSmallPlants;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockHighlandsSmallPlants extends BlockFlower implements IPlantable {
 
     private int plantType;
 
-    private String[] plantNames
-            = {
-                "BlueFlower",
-                "GreenLeaf",
-                "WhiteFlower",
-                "Cattail",
-                "Lavender",
-                "RaspberryBush",
-                "BlueberryBush",
-                "Thornbush",
-                "Cotton",};
+    private String[] plantNames = { "BlueFlower", "GreenLeaf", "WhiteFlower", "Cattail", "Lavender", "RaspberryBush",
+        "BlueberryBush", "Thornbush", "Cotton", };
 
     public BlockHighlandsSmallPlants(int type) {
         super(type);
@@ -51,14 +45,16 @@ public class BlockHighlandsSmallPlants extends BlockFlower implements IPlantable
     }
 
     @Override
-    public boolean onBlockActivated(World par1World, int par2, int par3, int par4, EntityPlayer player, int par6, float par7, float par8, float par9) {
-        //TODO- all this ItemStack stuff, again, worries me
-        if (player.inventory.getCurrentItem() != null && player.inventory.getCurrentItem().getItemDamage() == 15 && player.inventory.getCurrentItem() == new ItemStack(Items.dye)) {
+    public boolean onBlockActivated(World par1World, int par2, int par3, int par4, EntityPlayer player, int par6,
+        float par7, float par8, float par9) {
+        // TODO- all this ItemStack stuff, again, worries me
+        if (player.inventory.getCurrentItem() != null && player.inventory.getCurrentItem()
+            .getItemDamage() == 15 && player.inventory.getCurrentItem() == new ItemStack(Items.dye)) {
             Random rand = new Random();
-            //adds random plants of same type to surrounding blocks
+            // adds random plants of same type to surrounding blocks
             new WorldGenSmallPlants(this, 10).generate(par1World, new Random(), par2, par3, par4);
 
-            //reduce bonemeal stack size by one
+            // reduce bonemeal stack size by one
             if (player.capabilities.isCreativeMode != true) {
                 player.inventory.getCurrentItem().stackSize--;
             }
@@ -111,7 +107,7 @@ public class BlockHighlandsSmallPlants extends BlockFlower implements IPlantable
         }
     }
 
-    //IPlantable
+    // IPlantable
     public EnumPlantType getPlantType(World world, int x, int y, int z) {
         return Plains;
     }

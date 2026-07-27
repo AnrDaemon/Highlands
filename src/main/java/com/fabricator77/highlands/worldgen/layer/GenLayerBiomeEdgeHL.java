@@ -1,9 +1,10 @@
 package com.fabricator77.highlands.worldgen.layer;
 
-import fabricator77.multiworld.api.biomeregistry.AdvancedBiomeRegistry;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 import net.minecraftforge.common.BiomeManager.BiomeEntry;
+
+import fabricator77.multiworld.api.biomeregistry.AdvancedBiomeRegistry;
 
 public class GenLayerBiomeEdgeHL extends GenLayer {
 
@@ -28,7 +29,7 @@ public class GenLayerBiomeEdgeHL extends GenLayer {
 
                 if (AdvancedBiomeRegistry.biomeEntries[k1].edgeBiome >= 0) {
 
-                    //TODO: edge check
+                    // TODO: edge check
                     if (isEdge(aint, j1, i1, par3)) {
                         aint1[j1 + i1 * par3] = AdvancedBiomeRegistry.biomeEntries[k1].edgeBiome;
                     } else {
@@ -73,7 +74,7 @@ public class GenLayerBiomeEdgeHL extends GenLayer {
         // count valid matches with center
 
         int count = 0;
-        //TODO: ensure mismatch isn't due to sub-biomes/hills biomes of parent
+        // TODO: ensure mismatch isn't due to sub-biomes/hills biomes of parent
         if (likeBiome(a1, likeBiomes)) {
             ++count;
         }

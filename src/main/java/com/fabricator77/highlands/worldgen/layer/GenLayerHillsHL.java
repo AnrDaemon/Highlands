@@ -1,11 +1,13 @@
 package com.fabricator77.highlands.worldgen.layer;
 
-import fabricator77.multiworld.api.biomeregistry.AdvancedBiomeRegistry;
-import com.fabricator77.highlands.api.HighlandsBiomes;
 import net.minecraft.util.WeightedRandom;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 import net.minecraftforge.common.BiomeManager.BiomeEntry;
+
+import com.fabricator77.highlands.api.HighlandsBiomes;
+
+import fabricator77.multiworld.api.biomeregistry.AdvancedBiomeRegistry;
 
 public class GenLayerHillsHL extends GenLayer {
 
@@ -36,23 +38,26 @@ public class GenLayerHillsHL extends GenLayer {
             for (int j1 = 0; j1 < par3; ++j1) {
                 // loop start
                 this.initChunkSeed((long) (j1 + par1), (long) (i1 + par2));
-                int k1 = aint[j1 + 1 + (i1 + 1) * (par3 + 2)];  // parent layer
+                int k1 = aint[j1 + 1 + (i1 + 1) * (par3 + 2)]; // parent layer
                 int l1 = aint1[j1 + 1 + (i1 + 1) * (par3 + 2)]; // river layer
                 boolean flag = (l1 - 2) % 29 == 0; // is biomeID 31 (megaTaiga biome)
 
-                //BiomeGenBase biome2 = BiomeGenBase.getBiomeGenArray()[aint1[j1 + i1 * par3]];
-                //Logs.log(Level.INFO, "[Highlands] GenLayerRareBiomeHL input=" + biome2.biomeName);
+                // BiomeGenBase biome2 = BiomeGenBase.getBiomeGenArray()[aint1[j1 + i1 * par3]];
+                // Logs.log(Level.INFO, "[Highlands] GenLayerRareBiomeHL input=" + biome2.biomeName);
                 if (k1 > 255) {
-                    //Logs.log(Level.INFO, "[Highlands] GenLayerRareBiomeHL k1=" + k1);
+                    // Logs.log(Level.INFO, "[Highlands] GenLayerRareBiomeHL k1=" + k1);
                     // k1 = 0;
                 }
 
                 if (suitableForSubBiome(k1, l1)) {
-                    //if (k1 != 0 && l1 >= 2 && l1 == 32 && k1 < 128) {//TODO remove vanilla hardcoded biome ids/assumptions
+                    // if (k1 != 0 && l1 >= 2 && l1 == 32 && k1 < 128) {//TODO remove vanilla hardcoded biome
+                    // ids/assumptions
                     if (AdvancedBiomeRegistry.biomeEntries[k1].subBiomes.length > 0) {
-                        aint2[j1 + i1 * par3] = getWeightedBiomeIDFromType(AdvancedBiomeRegistry.biomeEntries[k1].subBiomes);
-                        //Logs.log(Level.INFO, "placing sub-biome "+BiomeGenBase.getBiome(aint2[j1 + i1 * par3]).biomeName);
-                        //aint2[j1 + i1 * par3] = AdvancedBiomeRegistry.biomeEntries[k1].subBiomes[0].biome.biomeID;
+                        aint2[j1 + i1 * par3] = getWeightedBiomeIDFromType(
+                            AdvancedBiomeRegistry.biomeEntries[k1].subBiomes);
+                        // Logs.log(Level.INFO, "placing sub-biome "+BiomeGenBase.getBiome(aint2[j1 + i1 *
+                        // par3]).biomeName);
+                        // aint2[j1 + i1 * par3] = AdvancedBiomeRegistry.biomeEntries[k1].subBiomes[0].biome.biomeID;
                     } else {
                         aint2[j1 + i1 * par3] = k1;
                     }
@@ -66,21 +71,21 @@ public class GenLayerHillsHL extends GenLayer {
                     if (AdvancedBiomeRegistry.biomeEntries[k1].hillsBiomes.length > 0) {
                         i2 = getWeightedBiomeIDFromType(AdvancedBiomeRegistry.biomeEntries[k1].hillsBiomes);
                         // Logs.log(Level.INFO, "placing hills-biome "+BiomeGenBase.getBiome(i2).biomeName);
-                        //i2 = AdvancedBiomeRegistry.biomeEntries[k1].hillsBiomes[0].biome.biomeID;
+                        // i2 = AdvancedBiomeRegistry.biomeEntries[k1].hillsBiomes[0].biome.biomeID;
                         flag = false;
                     } // supports multiple ocean and island biomes
                     else if (isOceanEdge(aint, j1, i1, par3) && this.nextInt(4) == 0) // was 3
                     {
-                        //islands
+                        // islands
                         i2 = getWeightedBiomeIDFromType(islandBiomes);
 
-                        flag = false; //crash fix ?
+                        flag = false; // crash fix ?
                     }
 
                     if (flag && i2 != k1) {
                         if (AdvancedBiomeRegistry.biomeEntries[k1].subBiomes.length > 0) {
                             i2 = getWeightedBiomeIDFromType(AdvancedBiomeRegistry.biomeEntries[k1].subBiomes);
-                            //Logs.log(Level.INFO, "placing sub-biome "+BiomeGenBase.getBiome(i2).biomeName);
+                            // Logs.log(Level.INFO, "placing sub-biome "+BiomeGenBase.getBiome(i2).biomeName);
                             // i2 = AdvancedBiomeRegistry.biomeEntries[k1].subBiomes[0].biome.biomeID;
                         } else {
                             i2 = k1;
