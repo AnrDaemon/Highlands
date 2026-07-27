@@ -1,14 +1,10 @@
 package com.fabricator77.highlands.block;
 
-import com.fabricator77.highlands.Highlands;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-import powercrystals.minefactoryreloaded.api.HarvestType;
-import powercrystals.minefactoryreloaded.api.IFactoryHarvestable;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLog;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -20,9 +16,14 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.Direction;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
+
+import com.fabricator77.highlands.Highlands;
+
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import powercrystals.minefactoryreloaded.api.HarvestType;
+import powercrystals.minefactoryreloaded.api.IFactoryHarvestable;
 
 @Optional.Interface(iface = "IFactoryHarvestable", modid = "MineFactoryReloaded")
 public class BlockHighlandsLog extends BlockLog implements IFactoryHarvestable {
@@ -30,22 +31,8 @@ public class BlockHighlandsLog extends BlockLog implements IFactoryHarvestable {
     /**
      * The type of tree this log came from.
      */
-    private final String[] treeNames
-            = {
-                "Fir",
-                "Acacia",
-                "Poplar",
-                "Redwood",
-                "Eucalyptus",
-                "GreatOak",
-                "Beech",
-                "DeadTree",
-                "EvgBush",
-                "DecBush",
-                "Palm",
-                "Ironwood",
-                "Mangrove",
-                "Ash",};
+    private final String[] treeNames = { "Fir", "Acacia", "Poplar", "Redwood", "Eucalyptus", "GreatOak", "Beech",
+        "DeadTree", "EvgBush", "DecBush", "Palm", "Ironwood", "Mangrove", "Ash", };
     private final int treeType;
 
     @SideOnly(Side.CLIENT)
@@ -57,14 +44,16 @@ public class BlockHighlandsLog extends BlockLog implements IFactoryHarvestable {
         super();
         this.treeType = type;
         this.setCreativeTab(Highlands.tabHighlands);
-        //setBurnProperties(this.blockID, 5, 5);
+        // setBurnProperties(this.blockID, 5, 5);
     }
 
     @Override
-    public boolean onBlockActivated(World par1World, int par2, int par3, int par4, EntityPlayer player, int par6, float par7, float par8, float par9) {
-        if (player.inventory.getCurrentItem() != null && player.inventory.getCurrentItem().getCurrentDurability() == 3 && player.inventory.getCurrentItem() == new ItemStack(Items.dye)) {
+    public boolean onBlockActivated(World par1World, int par2, int par3, int par4, EntityPlayer player, int par6,
+        float par7, float par8, float par9) {
+        if (player.inventory.getCurrentItem() != null && player.inventory.getCurrentItem()
+            .getItemDamage() == 3 && player.inventory.getCurrentItem() == new ItemStack(Items.dye)) {
             if (treeType == 10) {
-                //System.out.println("Log activated with Cocoa!");
+                // System.out.println("Log activated with Cocoa!");
 
                 int k1 = Blocks.cocoa.onBlockPlaced(par1World, par2, par3, par4, par6, par7, par8, par9, 0);
                 int x = par2 + Direction.offsetX[Direction.rotateOpposite[k1]];
@@ -105,7 +94,9 @@ public class BlockHighlandsLog extends BlockLog implements IFactoryHarvestable {
     public IIcon getBlockTextureFromSideAndMetadata(int par1, int par2) {
         int k = par2 & 12;
         int l = par2 & 3;
-        return k == 0 && (par1 == 1 || par1 == 0) ? this.tree_top : (k == 4 && (par1 == 5 || par1 == 4) ? this.tree_top : (k == 8 && (par1 == 2 || par1 == 3) ? this.tree_top : this.tree_side));
+        return k == 0 && (par1 == 1 || par1 == 0) ? this.tree_top
+            : (k == 4 && (par1 == 5 || par1 == 4) ? this.tree_top
+                : (k == 8 && (par1 == 2 || par1 == 3) ? this.tree_top : this.tree_side));
     }
 
     public IIcon getIcon(int par1, int par2) {
@@ -171,7 +162,8 @@ public class BlockHighlandsLog extends BlockLog implements IFactoryHarvestable {
 
     @Optional.Method(modid = "MineFactoryReloaded")
     @Override
-    public List<ItemStack> getDrops(World world, Random rand, Map<String, Boolean> harvesterSettings, int x, int y, int z) {
+    public List<ItemStack> getDrops(World world, Random rand, Map<String, Boolean> harvesterSettings, int x, int y,
+        int z) {
         List<ItemStack> prod = new ArrayList<ItemStack>();
         prod.add(new ItemStack(this.getItemDropped(0, world.rand, 0), 1, 0));
         return prod;

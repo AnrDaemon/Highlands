@@ -1,17 +1,17 @@
 package com.fabricator77.highlands.worldgen.layer_old;
 
-import com.fabricator77.highlands.api.HighlandsBiomes;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
 
-public class GenLayerHillsHL extends GenLayer
-{
+import com.fabricator77.highlands.api.HighlandsBiomes;
+
+public class GenLayerHillsHL extends GenLayer {
+
     private GenLayer river;
     private int[] islandBiomeIDs;
 
-    public GenLayerHillsHL(long par1, GenLayer par3, GenLayer par4)
-    {
+    public GenLayerHillsHL(long par1, GenLayer par3, GenLayer par4) {
         super(par1);
         this.parent = par3;
         this.river = par4;
@@ -23,179 +23,123 @@ public class GenLayerHillsHL extends GenLayer
      * amounts, or biomeList[] indices based on the particular GenLayer subclass.
      */
     @Override
-    public int[] getInts(int par1, int par2, int par3, int par4)
-    {    	
+    public int[] getInts(int par1, int par2, int par3, int par4) {
         int[] aint = this.parent.getInts(par1 - 1, par2 - 1, par3 + 2, par4 + 2);
         int[] aint1 = this.river.getInts(par1 - 1, par2 - 1, par3 + 2, par4 + 2);
         int[] aint2 = IntCache.getIntCache(par3 * par4);
 
-        for (int i1 = 0; i1 < par4; ++i1)
-        {
-            for (int j1 = 0; j1 < par3; ++j1)
-            {
-                this.initChunkSeed((long)(j1 + par1), (long)(i1 + par2));
+        for (int i1 = 0; i1 < par4; ++i1) {
+            for (int j1 = 0; j1 < par3; ++j1) {
+                this.initChunkSeed((long) (j1 + par1), (long) (i1 + par2));
                 int k1 = aint[j1 + 1 + (i1 + 1) * (par3 + 2)];
                 int l1 = aint1[j1 + 1 + (i1 + 1) * (par3 + 2)];
                 boolean flag = (l1 - 2) % 29 == 0;
-                
-                //BiomeGenBase biome2 = BiomeGenBase.getBiomeGenArray()[aint1[j1 + i1 * par3]];
-                //Logs.log(Level.INFO, "[Highlands] GenLayerRareBiomeHL input=" + biome2.biomeName);
 
-                if (k1 > 255)
-                {
-                	//Logs.log(Level.INFO, "[Highlands] GenLayerRareBiomeHL k1=" + k1);
+                // BiomeGenBase biome2 = BiomeGenBase.getBiomeGenArray()[aint1[j1 + i1 * par3]];
+                // Logs.log(Level.INFO, "[Highlands] GenLayerRareBiomeHL input=" + biome2.biomeName);
+
+                if (k1 > 255) {
+                    // Logs.log(Level.INFO, "[Highlands] GenLayerRareBiomeHL k1=" + k1);
                 }
 
                 // parent not ocean &&
                 // river not plains or ocean &&
                 // river is megaTaiga
                 // parent less than 128
-                //if (k1 != 0 && l1 >= 2 && (l1 - 2) % 29 == 1 && k1 < 128)
-                if (k1 != 0 && l1 >= 2 && l1 == 32 && k1 < 128)
-                {
-                    if (BiomeGenBase.getBiome(k1 + 128) != null)
-                    {
+                // if (k1 != 0 && l1 >= 2 && (l1 - 2) % 29 == 1 && k1 < 128)
+                if (k1 != 0 && l1 >= 2 && l1 == 32 && k1 < 128) {
+                    if (BiomeGenBase.getBiome(k1 + 128) != null) {
                         aint2[j1 + i1 * par3] = k1 + 128;
-                    }
-                    else
-                    {
+                    } else {
                         aint2[j1 + i1 * par3] = k1;
                     }
-                }
-                else if (this.nextInt(3) != 0 && !flag)
-                {
+                } else if (this.nextInt(3) != 0 && !flag) {
                     aint2[j1 + i1 * par3] = k1;
-                }
-                else
-                {
+                } else {
                     int i2 = k1;
                     int j2;
 
-                    if (k1 == BiomeGenBase.desert.biomeID)
-                    {
+                    if (k1 == BiomeGenBase.desert.biomeID) {
                         i2 = BiomeGenBase.desertHills.biomeID;
-                    }
-                    else if (k1 == BiomeGenBase.forest.biomeID)
-                    {
+                    } else if (k1 == BiomeGenBase.forest.biomeID) {
                         i2 = BiomeGenBase.forestHills.biomeID;
-                    }
-                    else if (k1 == BiomeGenBase.birchForest.biomeID)
-                    {
+                    } else if (k1 == BiomeGenBase.birchForest.biomeID) {
                         i2 = BiomeGenBase.birchForestHills.biomeID;
-                    }
-                    else if (k1 == BiomeGenBase.roofedForest.biomeID)
-                    {
+                    } else if (k1 == BiomeGenBase.roofedForest.biomeID) {
                         i2 = BiomeGenBase.plains.biomeID;
-                    }
-                    else if (k1 == BiomeGenBase.taiga.biomeID)
-                    {
+                    } else if (k1 == BiomeGenBase.taiga.biomeID) {
                         i2 = BiomeGenBase.taigaHills.biomeID;
-                    }
-                    else if (k1 == BiomeGenBase.megaTaiga.biomeID)
-                    {
+                    } else if (k1 == BiomeGenBase.megaTaiga.biomeID) {
                         i2 = BiomeGenBase.megaTaigaHills.biomeID;
-                    }
-                    else if (k1 == BiomeGenBase.coldTaiga.biomeID)
-                    {
+                    } else if (k1 == BiomeGenBase.coldTaiga.biomeID) {
                         i2 = BiomeGenBase.coldTaigaHills.biomeID;
-                    }
-                    else if (k1 == BiomeGenBase.plains.biomeID)
-                    {
-                        if (this.nextInt(3) == 0)
-                        {
+                    } else if (k1 == BiomeGenBase.plains.biomeID) {
+                        if (this.nextInt(3) == 0) {
                             i2 = BiomeGenBase.forestHills.biomeID;
-                        }
-                        else
-                        {
+                        } else {
                             i2 = BiomeGenBase.forest.biomeID;
                         }
-                    }
-                    else if (k1 == BiomeGenBase.icePlains.biomeID)
-                    {
+                    } else if (k1 == BiomeGenBase.icePlains.biomeID) {
                         i2 = BiomeGenBase.iceMountains.biomeID;
-                    }
-                    else if (k1 == BiomeGenBase.jungle.biomeID)
-                    {
+                    } else if (k1 == BiomeGenBase.jungle.biomeID) {
                         i2 = BiomeGenBase.jungleHills.biomeID;
-                    }
-                    else if (k1 == BiomeGenBase.ocean.biomeID)
-                    {
+                    } else if (k1 == BiomeGenBase.ocean.biomeID) {
                         i2 = BiomeGenBase.deepOcean.biomeID;
-                    }
-                    else if (k1 == BiomeGenBase.extremeHills.biomeID)
-                    {
+                    } else if (k1 == BiomeGenBase.extremeHills.biomeID) {
                         i2 = BiomeGenBase.extremeHillsPlus.biomeID;
-                    }
-                    else if (k1 == BiomeGenBase.savanna.biomeID)
-                    {
+                    } else if (k1 == BiomeGenBase.savanna.biomeID) {
                         i2 = BiomeGenBase.savannaPlateau.biomeID;
-                    }
-                    else if (suitableForSubBiome(k1, BiomeGenBase.mesaPlateau_F.biomeID))
-                    {
+                    } else if (canBiomesBeNeighbors(k1, BiomeGenBase.mesaPlateau_F.biomeID)) {
                         i2 = BiomeGenBase.mesa.biomeID;
                     }
                     // update to support multiple ocean and island biomes
-                    else if ( (k1 == BiomeGenBase.deepOcean.biomeID || isHLOcean(k1)) && this.nextInt(4) == 0) // was 3
+                    else if ((k1 == BiomeGenBase.deepOcean.biomeID || isHLOcean(k1)) && this.nextInt(4) == 0) // was 3
                     {
-                    	//islands                  	
-                    	j2 = this.nextInt(islandBiomeIDs.length);
-                    	i2 = islandBiomeIDs[j2];
-                    	
-                    	flag = false; //crash fix ?
-                    	//Logs.log(Level.ERROR, "GenLayerHillsHL.islandBiome="+i2);
+                        // islands
+                        j2 = this.nextInt(islandBiomeIDs.length);
+                        i2 = islandBiomeIDs[j2];
+
+                        flag = false; // crash fix ?
+                        // Logs.log(Level.ERROR, "GenLayerHillsHL.islandBiome="+i2);
                     }
 
-                    if (flag && i2 != k1)
-                    {
-                    	// make apply to vanilla biomes only
-                        if (i2 < 40 && BiomeGenBase.getBiome(i2 + 128) != null)
-                        {
+                    if (flag && i2 != k1) {
+                        // make apply to vanilla biomes only
+                        if (i2 < 40 && BiomeGenBase.getBiome(i2 + 128) != null) {
                             i2 += 128;
-                        }
-                        else
-                        {
+                        } else {
                             i2 = k1;
                         }
                     }
 
-                    if (i2 == k1)
-                    {
+                    if (i2 == k1) {
                         aint2[j1 + i1 * par3] = k1;
-                    }
-                    else
-                    {
+                    } else {
                         j2 = aint[j1 + 1 + (i1 + 1 - 1) * (par3 + 2)];
                         int k2 = aint[j1 + 1 + 1 + (i1 + 1) * (par3 + 2)];
                         int l2 = aint[j1 + 1 - 1 + (i1 + 1) * (par3 + 2)];
                         int i3 = aint[j1 + 1 + (i1 + 1 + 1) * (par3 + 2)];
                         int j3 = 0;
 
-                        if (suitableForSubBiome(j2, k1))
-                        {
+                        if (canBiomesBeNeighbors(j2, k1)) {
                             ++j3;
                         }
 
-                        if (suitableForSubBiome(k2, k1))
-                        {
+                        if (canBiomesBeNeighbors(k2, k1)) {
                             ++j3;
                         }
 
-                        if (suitableForSubBiome(l2, k1))
-                        {
+                        if (canBiomesBeNeighbors(l2, k1)) {
                             ++j3;
                         }
 
-                        if (suitableForSubBiome(i3, k1))
-                        {
+                        if (canBiomesBeNeighbors(i3, k1)) {
                             ++j3;
                         }
 
-                        if (j3 >= 3)
-                        {
+                        if (j3 >= 3) {
                             aint2[j1 + i1 * par3] = i2;
-                        }
-                        else
-                        {
+                        } else {
                             aint2[j1 + i1 * par3] = k1;
                         }
                     }
@@ -205,60 +149,76 @@ public class GenLayerHillsHL extends GenLayer
 
         return aint2;
     }
-    
-    private void setIslandBiomes () {
-    	if (islandBiomeIDs != null) return;
-    	
-    	int[] available = new int[8];
-    	int total = 0;
-    	
-    	if (BiomeGenBase.plains != null) { // original GenLayerHills biome
-    		available[total] = BiomeGenBase.plains.biomeID;
-        	total++;
-    	}    	
+
+    private void setIslandBiomes() {
+        if (islandBiomeIDs != null) return;
+
+        int[] available = new int[8];
+        int total = 0;
+
+        if (BiomeGenBase.plains != null) { // original GenLayerHills biome
+            available[total] = BiomeGenBase.plains.biomeID;
+            total++;
+        }
         if (HighlandsBiomes.jungleIsland != null) {
-        	available[total] = HighlandsBiomes.jungleIsland.biomeID;
-        	total++;
+            available[total] = HighlandsBiomes.jungleIsland.biomeID;
+            total++;
         }
         if (HighlandsBiomes.forestIsland != null) { // replaces original GenLayerHills biome
-        	available[total] = HighlandsBiomes.forestIsland.biomeID;
-        	total++;
+            available[total] = HighlandsBiomes.forestIsland.biomeID;
+            total++;
         }
         if (HighlandsBiomes.desertIsland != null) {
-        	available[total] = HighlandsBiomes.desertIsland.biomeID;
-        	total++;
+            available[total] = HighlandsBiomes.desertIsland.biomeID;
+            total++;
         }
         if (HighlandsBiomes.snowIsland != null) {
-        	available[total] = HighlandsBiomes.snowIsland.biomeID;
-        	total++;
+            available[total] = HighlandsBiomes.snowIsland.biomeID;
+            total++;
         }
         if (HighlandsBiomes.volcanoIsland != null) {
-        	available[total] = HighlandsBiomes.volcanoIsland.biomeID;
-        	total++;
+            available[total] = HighlandsBiomes.volcanoIsland.biomeID;
+            total++;
         }
         if (HighlandsBiomes.rockIsland != null) {
-        	available[total] = HighlandsBiomes.rockIsland.biomeID;
-        	total++;
+            available[total] = HighlandsBiomes.rockIsland.biomeID;
+            total++;
         }
         if (HighlandsBiomes.windyIsland != null) {
-        	available[total] = HighlandsBiomes.windyIsland.biomeID;
-        	total++;
+            available[total] = HighlandsBiomes.windyIsland.biomeID;
+            total++;
         }
-        
+
         islandBiomeIDs = new int[total];
         int counter = 0;
-        for (int i=0; i<total; i++) {
-        	if (available[i] > 0) {
-        		islandBiomeIDs[counter] = available[i];
-        		counter++;
-        	}
+        for (int i = 0; i < total; i++) {
+            if (available[i] > 0) {
+                islandBiomeIDs[counter] = available[i];
+                counter++;
+            }
         }
     }
-    
-    private boolean isHLOcean(int biomeID){
-    	if (HighlandsBiomes.ocean2 != null) {
-    		return biomeID == HighlandsBiomes.ocean2.biomeID;
-    	}
-    	return false;
+
+    private boolean isHLOcean(int biomeID) {
+        if (HighlandsBiomes.ocean2 != null) {
+            return biomeID == HighlandsBiomes.ocean2.biomeID;
+        }
+        return false;
+    }
+
+    protected boolean canBiomesBeNeighbors(int id1, int id2) {
+        if (id1 == id2) {
+            return true;
+        } else if (id1 != BiomeGenBase.desert.biomeID && id1 != BiomeGenBase.desertHills.biomeID) {
+            if (id1 != BiomeGenBase.icePlains.biomeID && id1 != BiomeGenBase.iceMountains.biomeID) {
+                return id2 != BiomeGenBase.desert.biomeID && id2 != BiomeGenBase.desertHills.biomeID
+                    && id2 != BiomeGenBase.icePlains.biomeID
+                    && id2 != BiomeGenBase.iceMountains.biomeID;
+            } else {
+                return id2 != BiomeGenBase.desert.biomeID && id2 != BiomeGenBase.desertHills.biomeID;
+            }
+        } else {
+            return id2 != BiomeGenBase.icePlains.biomeID && id2 != BiomeGenBase.iceMountains.biomeID;
+        }
     }
 }

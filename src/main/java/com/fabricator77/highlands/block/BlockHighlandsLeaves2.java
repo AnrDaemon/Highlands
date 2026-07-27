@@ -1,8 +1,5 @@
 package com.fabricator77.highlands.block;
 
-import com.fabricator77.highlands.Highlands;
-import com.fabricator77.highlands.api.HighlandsBlocks;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -21,19 +18,18 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IShearable;
+
+import com.fabricator77.highlands.Highlands;
+import com.fabricator77.highlands.api.HighlandsBlocks;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 public class BlockHighlandsLeaves2 extends BlockLeavesBase implements IShearable {
 
-    private final String[] treeNames
-            = {
-                "Hedge",
-                "JapaneseMaple",};
+    private final String[] treeNames = { "Hedge", "JapaneseMaple", };
 
-    private final int[] saplingRate = {
-        30, 20
-    };
+    private final int[] saplingRate = { 30, 20 };
 
     private IIcon textureFast;
     private IIcon textureFancy;
@@ -48,7 +44,7 @@ public class BlockHighlandsLeaves2 extends BlockLeavesBase implements IShearable
         this.treeType = type;
         setLightOpacity(1);
         this.setCreativeTab(Highlands.tabHighlands);
-        //this.setBurnProperties(this.blockID, 30, 60);
+        // this.setBurnProperties(this.blockID, 30, 60);
     }
 
     @SideOnly(Side.CLIENT)
@@ -132,13 +128,15 @@ public class BlockHighlandsLeaves2 extends BlockLeavesBase implements IShearable
                             for (j2 = -b0; j2 <= b0; ++j2) {
                                 Block block = par1World.getBlock(par2 + l1, par3 + i2, par4 + j2);
 
-                                if (block != null && block.canSustainLeaves(par1World, par2 + l1, par3 + i2, par4 + j2)) {
+                                if (block != null
+                                    && block.canSustainLeaves(par1World, par2 + l1, par3 + i2, par4 + j2)) {
                                     this.adjacentTreeBlocks[(l1 + k1) * j1 + (i2 + k1) * b1 + j2 + k1] = 0;
-                                } else if (block != null && block.isLeaves(par1World, par2 + l1, par3 + i2, par4 + j2)) {
-                                    this.adjacentTreeBlocks[(l1 + k1) * j1 + (i2 + k1) * b1 + j2 + k1] = -2;
-                                } else {
-                                    this.adjacentTreeBlocks[(l1 + k1) * j1 + (i2 + k1) * b1 + j2 + k1] = -1;
-                                }
+                                } else
+                                    if (block != null && block.isLeaves(par1World, par2 + l1, par3 + i2, par4 + j2)) {
+                                        this.adjacentTreeBlocks[(l1 + k1) * j1 + (i2 + k1) * b1 + j2 + k1] = -2;
+                                    } else {
+                                        this.adjacentTreeBlocks[(l1 + k1) * j1 + (i2 + k1) * b1 + j2 + k1] = -1;
+                                    }
                             }
                         }
                     }
@@ -148,27 +146,34 @@ public class BlockHighlandsLeaves2 extends BlockLeavesBase implements IShearable
                             for (j2 = -b0; j2 <= b0; ++j2) {
                                 for (k2 = -b0; k2 <= b0; ++k2) {
                                     if (this.adjacentTreeBlocks[(i2 + k1) * j1 + (j2 + k1) * b1 + k2 + k1] == l1 - 1) {
-                                        if (this.adjacentTreeBlocks[(i2 + k1 - 1) * j1 + (j2 + k1) * b1 + k2 + k1] == -2) {
+                                        if (this.adjacentTreeBlocks[(i2 + k1 - 1) * j1 + (j2 + k1) * b1 + k2 + k1]
+                                            == -2) {
                                             this.adjacentTreeBlocks[(i2 + k1 - 1) * j1 + (j2 + k1) * b1 + k2 + k1] = l1;
                                         }
 
-                                        if (this.adjacentTreeBlocks[(i2 + k1 + 1) * j1 + (j2 + k1) * b1 + k2 + k1] == -2) {
+                                        if (this.adjacentTreeBlocks[(i2 + k1 + 1) * j1 + (j2 + k1) * b1 + k2 + k1]
+                                            == -2) {
                                             this.adjacentTreeBlocks[(i2 + k1 + 1) * j1 + (j2 + k1) * b1 + k2 + k1] = l1;
                                         }
 
-                                        if (this.adjacentTreeBlocks[(i2 + k1) * j1 + (j2 + k1 - 1) * b1 + k2 + k1] == -2) {
+                                        if (this.adjacentTreeBlocks[(i2 + k1) * j1 + (j2 + k1 - 1) * b1 + k2 + k1]
+                                            == -2) {
                                             this.adjacentTreeBlocks[(i2 + k1) * j1 + (j2 + k1 - 1) * b1 + k2 + k1] = l1;
                                         }
 
-                                        if (this.adjacentTreeBlocks[(i2 + k1) * j1 + (j2 + k1 + 1) * b1 + k2 + k1] == -2) {
+                                        if (this.adjacentTreeBlocks[(i2 + k1) * j1 + (j2 + k1 + 1) * b1 + k2 + k1]
+                                            == -2) {
                                             this.adjacentTreeBlocks[(i2 + k1) * j1 + (j2 + k1 + 1) * b1 + k2 + k1] = l1;
                                         }
 
-                                        if (this.adjacentTreeBlocks[(i2 + k1) * j1 + (j2 + k1) * b1 + (k2 + k1 - 1)] == -2) {
-                                            this.adjacentTreeBlocks[(i2 + k1) * j1 + (j2 + k1) * b1 + (k2 + k1 - 1)] = l1;
+                                        if (this.adjacentTreeBlocks[(i2 + k1) * j1 + (j2 + k1) * b1 + (k2 + k1 - 1)]
+                                            == -2) {
+                                            this.adjacentTreeBlocks[(i2 + k1) * j1 + (j2 + k1) * b1
+                                                + (k2 + k1 - 1)] = l1;
                                         }
 
-                                        if (this.adjacentTreeBlocks[(i2 + k1) * j1 + (j2 + k1) * b1 + k2 + k1 + 1] == -2) {
+                                        if (this.adjacentTreeBlocks[(i2 + k1) * j1 + (j2 + k1) * b1 + k2 + k1 + 1]
+                                            == -2) {
                                             this.adjacentTreeBlocks[(i2 + k1) * j1 + (j2 + k1) * b1 + k2 + k1 + 1] = l1;
                                         }
                                     }
@@ -198,7 +203,9 @@ public class BlockHighlandsLeaves2 extends BlockLeavesBase implements IShearable
     @Override
     public void randomDisplayTick(World par1World, int par2, int par3, int par4, Random par5Random) {
         super.randomDisplayTick(par1World, par2, par3, par4, par5Random);
-        if (par1World.canBlockSeeTheSky(par2, par3 + 1, par4) && !World.doesBlockHaveSolidTopSurface(par1World, par2, par3 - 1, par4) && par5Random.nextInt(15) == 1) {
+        if (par1World.canBlockSeeTheSky(par2, par3 + 1, par4)
+            && !World.doesBlockHaveSolidTopSurface(par1World, par2, par3 - 1, par4)
+            && par5Random.nextInt(15) == 1) {
             double d0 = (double) ((float) par2 + par5Random.nextFloat());
             double d1 = (double) par3 - 0.05D;
             double d2 = (double) ((float) par4 + par5Random.nextFloat());
@@ -216,7 +223,8 @@ public class BlockHighlandsLeaves2 extends BlockLeavesBase implements IShearable
      */
     @Override
     public int quantityDropped(Random par1Random) {
-        return par1Random.nextInt(saplingRate[treeType]) == 0 ? 1 : 0;//chance to drop sapling. Change for different trees
+        return par1Random.nextInt(saplingRate[treeType]) == 0 ? 1 : 0;// chance to drop sapling. Change for different
+                                                                      // trees
     }
 
     /**
@@ -225,12 +233,12 @@ public class BlockHighlandsLeaves2 extends BlockLeavesBase implements IShearable
     @Override
     public Item getItemDropped(int par1, Random par2Random, int par3) {
         if (treeType == 0) {
-            return Item.getItemFromBlock(Blocks.sapling); //TODO: add hedge
+            return Item.getItemFromBlock(Blocks.sapling); // TODO: add hedge
         }
         if (treeType == 1) {
             return Item.getItemFromBlock(HighlandsBlocks.japaneseMapleSapling);
         }
-        return Item.getItemFromBlock(Blocks.sapling);//ADD DIFFERENT SAPLINGS
+        return Item.getItemFromBlock(Blocks.sapling);// ADD DIFFERENT SAPLINGS
     }
 
     /**
@@ -238,7 +246,8 @@ public class BlockHighlandsLeaves2 extends BlockLeavesBase implements IShearable
      * items
      */
     @Override
-    public void dropBlockAsItemWithChance(World world, int p_149690_2_, int p_149690_3_, int p_149690_4_, int p_149690_5_, float p_149690_6_, int p_149690_7_) {
+    public void dropBlockAsItemWithChance(World world, int p_149690_2_, int p_149690_3_, int p_149690_4_,
+        int p_149690_5_, float p_149690_6_, int p_149690_7_) {
         if (!world.isRemote) {
             int j1 = saplingRate[treeType];
 
@@ -252,7 +261,12 @@ public class BlockHighlandsLeaves2 extends BlockLeavesBase implements IShearable
 
             if (world.rand.nextInt(j1) == 0) {
                 Item item = this.getItemDropped(p_149690_5_, world.rand, p_149690_7_);
-                this.dropBlockAsItem(world, p_149690_2_, p_149690_3_, p_149690_4_, new ItemStack(item, 1, this.damageDropped(p_149690_5_)));
+                this.dropBlockAsItem(
+                    world,
+                    p_149690_2_,
+                    p_149690_3_,
+                    p_149690_4_,
+                    new ItemStack(item, 1, this.damageDropped(p_149690_5_)));
             }
 
             j1 = 200;
@@ -265,7 +279,7 @@ public class BlockHighlandsLeaves2 extends BlockLeavesBase implements IShearable
                 }
             }
 
-            //this.func_150124_c(world, p_149690_2_, p_149690_3_, p_149690_4_, p_149690_5_, j1);
+            // this.func_150124_c(world, p_149690_2_, p_149690_3_, p_149690_4_, p_149690_5_, j1);
         }
     }
 
@@ -312,42 +326,42 @@ public class BlockHighlandsLeaves2 extends BlockLeavesBase implements IShearable
      *
      * @param target The full target the player is looking at
      * @return A ItemStack to add to the player's inventory, Null if nothing
-     * should be added.
+     *         should be added.
      */
-    //TODO- doesn't seem to work/isn't used anymore...
-//    @Override
-//    public ItemStack getPickBlock(MovingObjectPosition target, World world, int x, int y, int z)
-//    {
-//    	Block picked = target.
-//    	
-//        if (target == Blocks.air)
-//        {
-//            return null;
-//        }
-//
-//        Item item = Item.itemsList[id];
-//        if (item == null)
-//        {
-//            return null;
-//        }
-//
-//        return new ItemStack(id, 1, 0);
-//        //return new ItemStack(this.blockID, 1, 0);
-//    }
+    // TODO- doesn't seem to work/isn't used anymore...
+    // @Override
+    // public ItemStack getPickBlock(MovingObjectPosition target, World world, int x, int y, int z)
+    // {
+    // Block picked = target.
+    //
+    // if (target == Blocks.air)
+    // {
+    // return null;
+    // }
+    //
+    // Item item = Item.itemsList[id];
+    // if (item == null)
+    // {
+    // return null;
+    // }
+    //
+    // return new ItemStack(id, 1, 0);
+    // //return new ItemStack(this.blockID, 1, 0);
+    // }
 
-    //TODO- Better Leaves is not 1.7.x
-//    //BETTER LEAVES METHOD
-//    public Icon getIconFallingLeaves(int metadata) {
-//        return textureFast/* Your default opaque (fast) texture for the given metadata. */;
-//    }
-//    
-//    //BETTER LEAVES METHOD
-//    public float getSpawnChanceFallingLeaves(int metadata) {
-//
-//    	  // Return you spawn rate
-//    	  // (0.0F = 0%; 1.0F = 100%; default is 0.008F)
-//    	  return (this.treeType == 14 || this.treeType == 15) ? 0.06F : 0.008F;
-//    }
+    // TODO- Better Leaves is not 1.7.x
+    // //BETTER LEAVES METHOD
+    // public Icon getIconFallingLeaves(int metadata) {
+    // return textureFast/* Your default opaque (fast) texture for the given metadata. */;
+    // }
+    //
+    // //BETTER LEAVES METHOD
+    // public float getSpawnChanceFallingLeaves(int metadata) {
+    //
+    // // Return you spawn rate
+    // // (0.0F = 0%; 1.0F = 100%; default is 0.008F)
+    // return (this.treeType == 14 || this.treeType == 15) ? 0.06F : 0.008F;
+    // }
     @SideOnly(Side.CLIENT)
     @Override
     public IIcon getIcon(int par1, int par2) {
@@ -389,20 +403,18 @@ public class BlockHighlandsLeaves2 extends BlockLeavesBase implements IShearable
      * register icons.
      */
     @Override
-    public void registerIcons(IIconRegister par1IconRegister) {
+    public void registerBlockIcons(IIconRegister par1IconRegister) {
         textureFancy = par1IconRegister.registerIcon("Highlands:leaves" + treeNames[treeType]);
         textureFast = par1IconRegister.registerIcon("Highlands:leaves" + treeNames[treeType] + "Fast");
     }
 
     @Override
-    public boolean isShearable(ItemStack item, IBlockAccess world, int x,
-            int y, int z) {
+    public boolean isShearable(ItemStack item, IBlockAccess world, int x, int y, int z) {
         return true;
     }
 
     @Override
-    public ArrayList<ItemStack> onSheared(ItemStack item, IBlockAccess world,
-            int x, int y, int z, int fortune) {
+    public ArrayList<ItemStack> onSheared(ItemStack item, IBlockAccess world, int x, int y, int z, int fortune) {
         ArrayList<ItemStack> ret = new ArrayList<ItemStack>();
         ret.add(new ItemStack(this, 1, 0));
         return ret;
@@ -418,44 +430,46 @@ public class BlockHighlandsLeaves2 extends BlockLeavesBase implements IShearable
         return true;
     }
 
-    //TODO- MFR isn't 1.7.x yet
-//	//// MFR : IFactoryHarvestable
-//	@Override
-//	public int getPlantId() {
-//		return blockID;
-//	}
-//
-//	@Override
-//	public HarvestType getHarvestType() {
-//		return HarvestType.TreeLeaf;
-//	}
-//
-//	@Override
-//	public boolean breakBlock() {
-//		return true;
-//	}
-//
-//	@Override
-//	public boolean canBeHarvested(World world, Map<String, Boolean> harvesterSettings, int x, int y, int z) {
-//		return true;
-//	}
-//
-//	@Override
-//	public List<ItemStack> getDrops(World world, Random rand, Map<String, Boolean> harvesterSettings, int x, int y, int z) {
-//		List<ItemStack> prod = new ArrayList<ItemStack>();
-//
-//		if (harvesterSettings.get("silkTouch") != null && harvesterSettings.get("silkTouch")) {
-//			prod.add( new ItemStack(blockID, 1, 0) );
-//			return prod;
-//		}
-//		return Block.blocksList[ world.getBlockId(x,y,z) ].getBlockDropped(world, x,y,z, world.getBlockMetadata(x,y,z), 0);
-//	}
-//
-//	@Override
-//	public void preHarvest(World world, int x, int y, int z) {
-//	}
-//
-//	@Override
-//	public void postHarvest(World world, int x, int y, int z) {
-//	}
+    // TODO- MFR isn't 1.7.x yet
+    // //// MFR : IFactoryHarvestable
+    // @Override
+    // public int getPlantId() {
+    // return blockID;
+    // }
+    //
+    // @Override
+    // public HarvestType getHarvestType() {
+    // return HarvestType.TreeLeaf;
+    // }
+    //
+    // @Override
+    // public boolean breakBlock() {
+    // return true;
+    // }
+    //
+    // @Override
+    // public boolean canBeHarvested(World world, Map<String, Boolean> harvesterSettings, int x, int y, int z) {
+    // return true;
+    // }
+    //
+    // @Override
+    // public List<ItemStack> getDrops(World world, Random rand, Map<String, Boolean> harvesterSettings, int x, int y,
+    // int z) {
+    // List<ItemStack> prod = new ArrayList<ItemStack>();
+    //
+    // if (harvesterSettings.get("silkTouch") != null && harvesterSettings.get("silkTouch")) {
+    // prod.add( new ItemStack(blockID, 1, 0) );
+    // return prod;
+    // }
+    // return Block.blocksList[ world.getBlockId(x,y,z) ].getBlockDropped(world, x,y,z, world.getBlockMetadata(x,y,z),
+    // 0);
+    // }
+    //
+    // @Override
+    // public void preHarvest(World world, int x, int y, int z) {
+    // }
+    //
+    // @Override
+    // public void postHarvest(World world, int x, int y, int z) {
+    // }
 }

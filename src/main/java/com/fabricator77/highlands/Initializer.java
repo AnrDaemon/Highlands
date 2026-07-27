@@ -1,20 +1,22 @@
 package com.fabricator77.highlands;
 
-import com.fabricator77.highlands.block.BlockHighlandsLeaves;
-import com.fabricator77.highlands.block.BlockHighlandsSapling2;
-import com.fabricator77.highlands.block.BlockHighlandsSmallPlants;
-import com.fabricator77.highlands.block.BlockCocoaPlant2;
-import com.fabricator77.highlands.block.BlockHighlandsPlanks;
-import com.fabricator77.highlands.block.BlockHighlandsLeaves2;
-import com.fabricator77.highlands.block.ItemBlockMetadata;
-import com.fabricator77.highlands.block.BlockHLPlankSlab;
-import com.fabricator77.highlands.block.BlockHighlandsSapling;
-import com.fabricator77.highlands.block.ItemSlabPlanks;
-import com.fabricator77.highlands.block.BlockHighlandsLog;
-import com.fabricator77.highlands.block.ItemHighlandsBerries;
-import com.fabricator77.highlands.block.BlockHighlandsLog2;
-import com.fabricator77.highlands.block.ItemBlockPlanks;
-import com.fabricator77.highlands.block.BlockHighlandsStairs;
+import java.util.ArrayList;
+
+import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemBlock;
+import net.minecraft.item.ItemStack;
+import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraft.world.biome.BiomeGenBase.Height;
+import net.minecraft.world.biome.BiomeGenForest;
+import net.minecraft.world.biome.BiomeGenJungle;
+import net.minecraft.world.biome.BiomeGenOcean;
+import net.minecraft.world.biome.BiomeGenTaiga;
+import net.minecraftforge.common.BiomeDictionary;
+import net.minecraftforge.common.BiomeManager;
+import net.minecraftforge.oredict.OreDictionary;
+
 import com.fabricator77.highlands.api.HighlandsBiomes;
 import com.fabricator77.highlands.api.HighlandsBlocks;
 import com.fabricator77.highlands.biome.BiomeGenAlps;
@@ -56,30 +58,25 @@ import com.fabricator77.highlands.biome.BiomeGenTundra;
 import com.fabricator77.highlands.biome.BiomeGenVolcanoIsland;
 import com.fabricator77.highlands.biome.BiomeGenWoodlands;
 import com.fabricator77.highlands.biome.BiomeGenWoodsMountains;
+import com.fabricator77.highlands.block.BlockCocoaPlant2;
+import com.fabricator77.highlands.block.BlockHLPlankSlab;
+import com.fabricator77.highlands.block.BlockHighlandsLeaves;
+import com.fabricator77.highlands.block.BlockHighlandsLeaves2;
+import com.fabricator77.highlands.block.BlockHighlandsLog;
+import com.fabricator77.highlands.block.BlockHighlandsLog2;
+import com.fabricator77.highlands.block.BlockHighlandsPlanks;
+import com.fabricator77.highlands.block.BlockHighlandsSapling;
+import com.fabricator77.highlands.block.BlockHighlandsSapling2;
+import com.fabricator77.highlands.block.BlockHighlandsSmallPlants;
+import com.fabricator77.highlands.block.BlockHighlandsStairs;
+import com.fabricator77.highlands.block.ItemBlockMetadata;
+import com.fabricator77.highlands.block.ItemBlockPlanks;
+import com.fabricator77.highlands.block.ItemHighlandsBerries;
+import com.fabricator77.highlands.block.ItemSlabPlanks;
 
-import java.util.ArrayList;
-
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockSlab;
-import net.minecraft.init.Blocks;
-import net.minecraft.init.Items;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemBlock;
-import net.minecraft.item.ItemSlab;
-import net.minecraft.item.ItemStack;
-import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraft.world.biome.BiomeGenBase.Height;
-import net.minecraft.world.biome.BiomeGenForest;
-import net.minecraft.world.biome.BiomeGenJungle;
-import net.minecraft.world.biome.BiomeGenOcean;
-import net.minecraft.world.biome.BiomeGenTaiga;
-import net.minecraftforge.common.BiomeDictionary;
-import net.minecraftforge.common.BiomeManager;
-import net.minecraftforge.oredict.OreDictionary;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLInterModComms;
 import cpw.mods.fml.common.registry.GameRegistry;
-import cpw.mods.fml.common.registry.LanguageRegistry;
 
 public class Initializer {
 
@@ -121,215 +118,252 @@ public class Initializer {
     }
 
     public static void constructBlocks() {
-        //Saplings
+        // Saplings
         HighlandsBlocks.acaciaSapling = new BlockHighlandsSapling(1).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_acaciaSapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_acaciaSapling");
         HighlandsBlocks.beechSapling = new BlockHighlandsSapling(6).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_beechSapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_beechSapling");
         HighlandsBlocks.canopySapling = new BlockHighlandsSapling(4).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_canopySapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_canopySapling");
         HighlandsBlocks.deadSapling = new BlockHighlandsSapling(7).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_deadSapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_deadSapling");
         HighlandsBlocks.greatOakSapling = new BlockHighlandsSapling(5).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_greatOakSapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_greatOakSapling");
         HighlandsBlocks.firSapling = new BlockHighlandsSapling(0).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_firSapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_firSapling");
         HighlandsBlocks.poplarSapling = new BlockHighlandsSapling(2).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_poplarSapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_poplarSapling");
         HighlandsBlocks.redwoodSapling = new BlockHighlandsSapling(3).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_redwoodSapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_redwoodSapling");
         HighlandsBlocks.evergreenBushSapling = new BlockHighlandsSapling(8).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_evgBushSapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_evgBushSapling");
         HighlandsBlocks.deciduousBushSapling = new BlockHighlandsSapling(9).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_decBushSapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_decBushSapling");
         HighlandsBlocks.palmSapling = new BlockHighlandsSapling(10).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_palmSapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_palmSapling");
         HighlandsBlocks.ironwoodSapling = new BlockHighlandsSapling(11).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_ironwoodSapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_ironwoodSapling");
         HighlandsBlocks.mangroveSapling = new BlockHighlandsSapling(12).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_mangroveSapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_mangroveSapling");
         HighlandsBlocks.ashSapling = new BlockHighlandsSapling(13).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_ashSapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_ashSapling");
         HighlandsBlocks.autumnOrangeSapling = new BlockHighlandsSapling(14).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_autumnOrangeSapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_autumnOrangeSapling");
         HighlandsBlocks.autumnYellowSapling = new BlockHighlandsSapling(15).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_autumnYellowSapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_autumnYellowSapling");
 
         HighlandsBlocks.japaneseMapleSapling = new BlockHighlandsSapling2(1).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_japaneseMapleSapling");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_japaneseMapleSapling");
 
-        //Wood
+        // Wood
         HighlandsBlocks.acaciaWood = new BlockHighlandsLog(1).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_acaciaWood");
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_acaciaWood");
         HighlandsBlocks.canopyWood = new BlockHighlandsLog(4).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_canopyWood");
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_canopyWood");
         HighlandsBlocks.firWood = new BlockHighlandsLog(0).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_firWood");
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_firWood");
         HighlandsBlocks.poplarWood = new BlockHighlandsLog(2).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_poplarWood");
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_poplarWood");
         HighlandsBlocks.redwoodWood = new BlockHighlandsLog(3).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_redwoodWood");
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_redwoodWood");
         HighlandsBlocks.palmWood = new BlockHighlandsLog(10).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_palmWood");
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_palmWood");
         HighlandsBlocks.ironWood = new BlockHighlandsLog(11).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_ironwoodWood");
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_ironwoodWood");
         HighlandsBlocks.mangroveWood = new BlockHighlandsLog(12).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_mangroveWood");
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_mangroveWood");
         HighlandsBlocks.ashWood = new BlockHighlandsLog(13).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_ashWood");
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_ashWood");
 
         HighlandsBlocks.japaneseMapleWood = new BlockHighlandsLog2(1).setHardness(2.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_japaneseMapleWood");
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_japaneseMapleWood");
 
-        //Leaves
+        // Leaves
         HighlandsBlocks.acaciaLeaves = new BlockHighlandsLeaves(1).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_acaciaLeaves");
+            .setLightOpacity(1)
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_acaciaLeaves");
         HighlandsBlocks.canopyLeaves = new BlockHighlandsLeaves(4).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_canopyLeaves");
+            .setLightOpacity(1)
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_canopyLeaves");
         HighlandsBlocks.firLeaves = new BlockHighlandsLeaves(0).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_firLeaves");
+            .setLightOpacity(1)
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_firLeaves");
         HighlandsBlocks.poplarLeaves = new BlockHighlandsLeaves(2).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_poplarLeaves");
+            .setLightOpacity(1)
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_poplarLeaves");
         HighlandsBlocks.redwoodLeaves = new BlockHighlandsLeaves(3).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_redwoodLeaves");
+            .setLightOpacity(1)
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_redwoodLeaves");
         HighlandsBlocks.palmLeaves = new BlockHighlandsLeaves(10).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_palmLeaves");
+            .setLightOpacity(1)
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_palmLeaves");
         HighlandsBlocks.ironwoodLeaves = new BlockHighlandsLeaves(11).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_ironwoodLeaves");
+            .setLightOpacity(1)
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_ironwoodLeaves");
         HighlandsBlocks.mangroveLeaves = new BlockHighlandsLeaves(12).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_mangroveLeaves");
+            .setLightOpacity(1)
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_mangroveLeaves");
         HighlandsBlocks.ashLeaves = new BlockHighlandsLeaves(13).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_ashLeaves");
+            .setLightOpacity(1)
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_ashLeaves");
         HighlandsBlocks.autumnYellowLeaves = new BlockHighlandsLeaves(14).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_autumnYellowLeaves");
+            .setLightOpacity(1)
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_autumnYellowLeaves");
         HighlandsBlocks.autumnOrangeLeaves = new BlockHighlandsLeaves(15).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_autumnOrangeLeaves");
+            .setLightOpacity(1)
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_autumnOrangeLeaves");
 
         HighlandsBlocks.japaneseMapleLeaves = new BlockHighlandsLeaves2(1).setHardness(0.2F)
-                .setLightOpacity(1).setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_japaneseMapleLeaves");
+            .setLightOpacity(1)
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_japaneseMapleLeaves");
 
-        //Plants
+        // Plants
         HighlandsBlocks.blueFlower = new BlockHighlandsSmallPlants(0).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_blueFlower");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_blueFlower");
         HighlandsBlocks.leafyFern = new BlockHighlandsSmallPlants(1).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_leafyFern");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_leafyFern");
         HighlandsBlocks.whiteFlower = new BlockHighlandsSmallPlants(2).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_whiteFlower");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_whiteFlower");
         HighlandsBlocks.cattail = new BlockHighlandsSmallPlants(3).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_cattail");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_cattail");
         HighlandsBlocks.lavender = new BlockHighlandsSmallPlants(4).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_lavender");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_lavender");
         HighlandsBlocks.raspberryBush = new BlockHighlandsSmallPlants(5).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_raspberryBush");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_raspberryBush");
         HighlandsBlocks.blueberryBush = new BlockHighlandsSmallPlants(6).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_blueberryBush");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_blueberryBush");
         HighlandsBlocks.thornbush = new BlockHighlandsSmallPlants(7).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_thornbush");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_thornbush");
         HighlandsBlocks.cotton = new BlockHighlandsSmallPlants(8).setHardness(0.0F)
-                .setStepSound(Block.soundTypeGrass).setUnlocalizedName("hl_cotton");
+            .setStepSound(Block.soundTypeGrass)
+            .setBlockName("hl_cotton");
 
         HighlandsBlocks.berries = new ItemHighlandsBerries().setUnlocalizedName("hl_berries");
         GameRegistry.registerItem(HighlandsBlocks.berries, "hl_berries");
 
-        HighlandsBlocks.cocoa2 = new BlockCocoaPlant2().setUnlocalizedName("hl_cocoa");
+        HighlandsBlocks.cocoa2 = new BlockCocoaPlant2().setBlockName("hl_cocoa");
         GameRegistry.registerBlock(HighlandsBlocks.cocoa2, "hl_cocoa");
 
-        //Planks and stairs
-        HighlandsBlocks.hlplanks = new BlockHighlandsPlanks().setHardness(2.0F).setResistance(5.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_woodPlanks");
+        // Planks and stairs
+        HighlandsBlocks.hlplanks = new BlockHighlandsPlanks().setHardness(2.0F)
+            .setResistance(5.0F)
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_woodPlanks");
         GameRegistry.registerBlock(HighlandsBlocks.hlplanks, ItemBlockPlanks.class, "hl_woodPlanks");
 
-        HighlandsBlocks.hlplankstairs0 = new BlockHighlandsStairs(HighlandsBlocks.hlplanks, 0).setHardness(2.0F).setResistance(5.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_woodStairs0");
+        HighlandsBlocks.hlplankstairs0 = new BlockHighlandsStairs(HighlandsBlocks.hlplanks, 0).setHardness(2.0F)
+            .setResistance(5.0F)
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_woodStairs0");
         registerBlock(HighlandsBlocks.hlplankstairs0, "Yellow Wood Stairs");
 
-        HighlandsBlocks.hlplankstairs1 = new BlockHighlandsStairs(HighlandsBlocks.hlplanks, 1).setHardness(2.0F).setResistance(5.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_woodStairs1");
+        HighlandsBlocks.hlplankstairs1 = new BlockHighlandsStairs(HighlandsBlocks.hlplanks, 1).setHardness(2.0F)
+            .setResistance(5.0F)
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_woodStairs1");
         registerBlock(HighlandsBlocks.hlplankstairs1, "White Wood Stairs");
 
-        HighlandsBlocks.hlplankstairs2 = new BlockHighlandsStairs(HighlandsBlocks.hlplanks, 2).setHardness(2.0F).setResistance(5.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_woodStairs2");
+        HighlandsBlocks.hlplankstairs2 = new BlockHighlandsStairs(HighlandsBlocks.hlplanks, 2).setHardness(2.0F)
+            .setResistance(5.0F)
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_woodStairs2");
         registerBlock(HighlandsBlocks.hlplankstairs2, "Red Wood Stairs");
 
-        HighlandsBlocks.hlplankstairs3 = new BlockHighlandsStairs(HighlandsBlocks.hlplanks, 3).setHardness(2.0F).setResistance(5.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_woodStairs3");
+        HighlandsBlocks.hlplankstairs3 = new BlockHighlandsStairs(HighlandsBlocks.hlplanks, 3).setHardness(2.0F)
+            .setResistance(5.0F)
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_woodStairs3");
         registerBlock(HighlandsBlocks.hlplankstairs3, "Grey Wood Stairs");
 
-        HighlandsBlocks.hlplankhalfdouble = new BlockHLPlankSlab(true, HighlandsBlocks.hlplanks).setHardness(2.0F).setResistance(5.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_woodSlabDouble");
+        HighlandsBlocks.hlplankhalfdouble = new BlockHLPlankSlab(true, HighlandsBlocks.hlplanks).setHardness(2.0F)
+            .setResistance(5.0F)
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_woodSlabDouble");
         GameRegistry.registerBlock(HighlandsBlocks.hlplankhalfdouble, ItemSlabPlanks.class, "hl_woodDoubleSlab");
-        HighlandsBlocks.hlplankhalf = new BlockHLPlankSlab(false, HighlandsBlocks.hlplanks).setHardness(2.0F).setResistance(5.0F)
-                .setStepSound(Block.soundTypeWood).setUnlocalizedName("hl_woodSlab");
+        HighlandsBlocks.hlplankhalf = new BlockHLPlankSlab(false, HighlandsBlocks.hlplanks).setHardness(2.0F)
+            .setResistance(5.0F)
+            .setStepSound(Block.soundTypeWood)
+            .setBlockName("hl_woodSlab");
         GameRegistry.registerBlock(HighlandsBlocks.hlplankhalf, ItemSlabPlanks.class, "hl_woodSlab");
 
-        HighlandsBlocks.saplings = new Block[]{
-            HighlandsBlocks.firSapling,
-            HighlandsBlocks.acaciaSapling,
-            HighlandsBlocks.redwoodSapling,
-            HighlandsBlocks.poplarSapling,
-            HighlandsBlocks.canopySapling,
-            HighlandsBlocks.greatOakSapling,
-            HighlandsBlocks.beechSapling,
-            HighlandsBlocks.deadSapling,
-            HighlandsBlocks.evergreenBushSapling,
-            HighlandsBlocks.deciduousBushSapling,
-            HighlandsBlocks.palmSapling,
-            HighlandsBlocks.ironwoodSapling,
-            HighlandsBlocks.mangroveSapling,
-            HighlandsBlocks.ashSapling,
-            HighlandsBlocks.autumnYellowSapling,
-            HighlandsBlocks.autumnOrangeSapling,
-            HighlandsBlocks.japaneseMapleSapling,};
+        HighlandsBlocks.saplings = new Block[] { HighlandsBlocks.firSapling, HighlandsBlocks.acaciaSapling,
+            HighlandsBlocks.redwoodSapling, HighlandsBlocks.poplarSapling, HighlandsBlocks.canopySapling,
+            HighlandsBlocks.greatOakSapling, HighlandsBlocks.beechSapling, HighlandsBlocks.deadSapling,
+            HighlandsBlocks.evergreenBushSapling, HighlandsBlocks.deciduousBushSapling, HighlandsBlocks.palmSapling,
+            HighlandsBlocks.ironwoodSapling, HighlandsBlocks.mangroveSapling, HighlandsBlocks.ashSapling,
+            HighlandsBlocks.autumnYellowSapling, HighlandsBlocks.autumnOrangeSapling,
+            HighlandsBlocks.japaneseMapleSapling, };
 
-        HighlandsBlocks.leaves = new Block[]{
-            HighlandsBlocks.firLeaves,
-            HighlandsBlocks.acaciaLeaves,
-            HighlandsBlocks.redwoodLeaves,
-            HighlandsBlocks.poplarLeaves,
-            HighlandsBlocks.canopyLeaves,
-            HighlandsBlocks.palmLeaves,
-            HighlandsBlocks.ironwoodLeaves,
-            HighlandsBlocks.mangroveLeaves,
-            HighlandsBlocks.ashLeaves,
-            HighlandsBlocks.autumnYellowLeaves,
-            HighlandsBlocks.autumnOrangeLeaves,
-            HighlandsBlocks.japaneseMapleLeaves,};
+        HighlandsBlocks.leaves = new Block[] { HighlandsBlocks.firLeaves, HighlandsBlocks.acaciaLeaves,
+            HighlandsBlocks.redwoodLeaves, HighlandsBlocks.poplarLeaves, HighlandsBlocks.canopyLeaves,
+            HighlandsBlocks.palmLeaves, HighlandsBlocks.ironwoodLeaves, HighlandsBlocks.mangroveLeaves,
+            HighlandsBlocks.ashLeaves, HighlandsBlocks.autumnYellowLeaves, HighlandsBlocks.autumnOrangeLeaves,
+            HighlandsBlocks.japaneseMapleLeaves, };
 
-        HighlandsBlocks.logs = new Block[]{
-            HighlandsBlocks.firWood,
-            HighlandsBlocks.acaciaWood,
-            HighlandsBlocks.redwoodWood,
-            HighlandsBlocks.poplarWood,
-            HighlandsBlocks.canopyWood,
-            HighlandsBlocks.palmWood,
-            HighlandsBlocks.ironWood,
-            HighlandsBlocks.mangroveWood,
-            HighlandsBlocks.ashWood,
-            HighlandsBlocks.japaneseMapleWood,};
+        HighlandsBlocks.logs = new Block[] { HighlandsBlocks.firWood, HighlandsBlocks.acaciaWood,
+            HighlandsBlocks.redwoodWood, HighlandsBlocks.poplarWood, HighlandsBlocks.canopyWood,
+            HighlandsBlocks.palmWood, HighlandsBlocks.ironWood, HighlandsBlocks.mangroveWood, HighlandsBlocks.ashWood,
+            HighlandsBlocks.japaneseMapleWood, };
 
-        HighlandsBlocks.plants = new Block[]{
-            HighlandsBlocks.blueFlower,
-            HighlandsBlocks.leafyFern,
-            HighlandsBlocks.lavender,
-            HighlandsBlocks.cattail,
-            HighlandsBlocks.whiteFlower,
-            HighlandsBlocks.raspberryBush,
-            HighlandsBlocks.blueberryBush,
-            HighlandsBlocks.cotton,
-            HighlandsBlocks.thornbush,};
+        HighlandsBlocks.plants = new Block[] { HighlandsBlocks.blueFlower, HighlandsBlocks.leafyFern,
+            HighlandsBlocks.lavender, HighlandsBlocks.cattail, HighlandsBlocks.whiteFlower,
+            HighlandsBlocks.raspberryBush, HighlandsBlocks.blueberryBush, HighlandsBlocks.cotton,
+            HighlandsBlocks.thornbush, };
 
-        HighlandsBlocks.planks = new Block[]{
-            HighlandsBlocks.hlplanks,
-            HighlandsBlocks.hlplankstairs0,
-            HighlandsBlocks.hlplankstairs1,
-            HighlandsBlocks.hlplankstairs2,
-            HighlandsBlocks.hlplankstairs3,
-            HighlandsBlocks.hlplankhalf,
-            HighlandsBlocks.hlplankhalfdouble,};
+        HighlandsBlocks.planks = new Block[] { HighlandsBlocks.hlplanks, HighlandsBlocks.hlplankstairs0,
+            HighlandsBlocks.hlplankstairs1, HighlandsBlocks.hlplankstairs2, HighlandsBlocks.hlplankstairs3,
+            HighlandsBlocks.hlplankhalf, HighlandsBlocks.hlplankhalfdouble, };
 
     }
 
-    /*Height values for vanilla overrides*/
+    /* Height values for vanilla overrides */
     private static final Height desertIsle = new Height(0.1F, 0.1F);
     private static final Height woodIsle = new Height(0.2F, 0.4F);
     private static final Height windIsle = new Height(0.1F, 0.2F);
@@ -338,13 +372,14 @@ public class Initializer {
 
         biomePrefix = Config.biomePrefix.getBoolean(false) ? "Highlands_" : "";
 
-        //main biomes
+        // main biomes
         if (Config.alpsID > -1) {
             HighlandsBiomes.alps = new BiomeGenAlps(Config.alpsID).setBiomeName(biomePrefix + "Alps");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.alps);
         }
         if (Config.autumnForestID > -1) {
-            HighlandsBiomes.autumnForest = new BiomeGenAutumnForest(Config.autumnForestID).setBiomeName(biomePrefix + "Autumn Forest");
+            HighlandsBiomes.autumnForest = new BiomeGenAutumnForest(Config.autumnForestID)
+                .setBiomeName(biomePrefix + "Autumn Forest");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.autumnForest);
         }
         if (Config.badlandsID > -1) {
@@ -352,7 +387,8 @@ public class Initializer {
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.badlands);
         }
         if (Config.birchHillsID > -1) {
-            HighlandsBiomes.birchHills = new BiomeGenBirchHills(Config.birchHillsID).setBiomeName(biomePrefix + "Birch Hills");
+            HighlandsBiomes.birchHills = new BiomeGenBirchHills(Config.birchHillsID)
+                .setBiomeName(biomePrefix + "Birch Hills");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.birchHills);
         }
         if (Config.bogID > -1) {
@@ -364,7 +400,8 @@ public class Initializer {
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.cliffs);
         }
         if (Config.desertMountainsID > -1) {
-            HighlandsBiomes.desertMountains = new BiomeGenDesertMountains(Config.desertMountainsID).setBiomeName(biomePrefix + "Desert Mountains");
+            HighlandsBiomes.desertMountains = new BiomeGenDesertMountains(Config.desertMountainsID)
+                .setBiomeName(biomePrefix + "Desert Mountains");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.desertMountains);
             BiomeManager.removeSpawnBiome(HighlandsBiomes.desertMountains);
         }
@@ -376,12 +413,14 @@ public class Initializer {
             HighlandsBiomes.estuary = new BiomeGenEstuary(Config.estuaryID).setBiomeName(biomePrefix + "Estuary");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.estuary);
         }
-        //if(Config.evergladesID > -1) {
-        //	HighlandsBiomes.everglades = new BiomeGenEverglades(Config.evergladesID).setBiomeName(biomePrefix+"Everglades");
-        //	HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.everglades);
-        //}
+        // if(Config.evergladesID > -1) {
+        // HighlandsBiomes.everglades = new
+        // BiomeGenEverglades(Config.evergladesID).setBiomeName(biomePrefix+"Everglades");
+        // HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.everglades);
+        // }
         if (Config.flyingMountainsID > -1) {
-            HighlandsBiomes.flyingMountains = new BiomeGenFlyingMountains(Config.flyingMountainsID).setBiomeName(biomePrefix + "Flying Mountains");
+            HighlandsBiomes.flyingMountains = new BiomeGenFlyingMountains(Config.flyingMountainsID)
+                .setBiomeName(biomePrefix + "Flying Mountains");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.flyingMountains);
             BiomeManager.removeSpawnBiome(HighlandsBiomes.flyingMountains);
         }
@@ -390,7 +429,8 @@ public class Initializer {
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.glacier);
         }
         if (Config.highlandsbID > -1) {
-            HighlandsBiomes.highlandsb = new BiomeGenHighlands(Config.highlandsbID).setBiomeName(biomePrefix + "Highlands");
+            HighlandsBiomes.highlandsb = new BiomeGenHighlands(Config.highlandsbID)
+                .setBiomeName(biomePrefix + "Highlands");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.highlandsb);
         }
         if (Config.lowlandsID > -1) {
@@ -406,19 +446,23 @@ public class Initializer {
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.outback);
         }
         if (Config.pinelandsID > -1) {
-            HighlandsBiomes.pinelands = new BiomeGenPinelands(Config.pinelandsID).setBiomeName(biomePrefix + "Pinelands");
+            HighlandsBiomes.pinelands = new BiomeGenPinelands(Config.pinelandsID)
+                .setBiomeName(biomePrefix + "Pinelands");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.pinelands);
         }
         if (Config.rainforestID > -1) {
-            HighlandsBiomes.rainforest = new BiomeGenRainforest(Config.rainforestID).setBiomeName(biomePrefix + "Rainforest");
+            HighlandsBiomes.rainforest = new BiomeGenRainforest(Config.rainforestID)
+                .setBiomeName(biomePrefix + "Rainforest");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.rainforest);
         }
         if (Config.redwoodForestID > -1) {
-            HighlandsBiomes.redwoodForest = new BiomeGenRedwoodForest(Config.redwoodForestID).setBiomeName(biomePrefix + "Redwood Forest");
+            HighlandsBiomes.redwoodForest = new BiomeGenRedwoodForest(Config.redwoodForestID)
+                .setBiomeName(biomePrefix + "Redwood Forest");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.redwoodForest);
         }
         if (Config.rockMountainsID > -1) {
-            HighlandsBiomes.rockMountains = new BiomeGenRockMountains(Config.rockMountainsID).setBiomeName(biomePrefix + "Rock Mountains");
+            HighlandsBiomes.rockMountains = new BiomeGenRockMountains(Config.rockMountainsID)
+                .setBiomeName(biomePrefix + "Rock Mountains");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.rockMountains);
             BiomeManager.removeSpawnBiome(HighlandsBiomes.rockMountains);
         }
@@ -426,7 +470,7 @@ public class Initializer {
             HighlandsBiomes.sahel = new BiomeGenSahel(Config.sahelID).setBiomeName(biomePrefix + "Sahel");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.sahel);
         }
-        //TODO: replace savannah with new biome, cracked ground of some sort, dead trees
+        // TODO: replace savannah with new biome, cracked ground of some sort, dead trees
         if (Config.savannahID > -1) {
             HighlandsBiomes.savannah = new BiomeGenSavannah(Config.savannahID).setBiomeName(biomePrefix + "Savannah");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.savannah);
@@ -436,12 +480,14 @@ public class Initializer {
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.steppe);
         }
         if (Config.snowMountainsID > -1) {
-            HighlandsBiomes.snowMountains = new BiomeGenSnowMountains(Config.snowMountainsID).setBiomeName(biomePrefix + "Snow Mountains");
+            HighlandsBiomes.snowMountains = new BiomeGenSnowMountains(Config.snowMountainsID)
+                .setBiomeName(biomePrefix + "Snow Mountains");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.snowMountains);
             BiomeManager.removeSpawnBiome(HighlandsBiomes.snowMountains);
         }
         if (Config.tallPineForestID > -1) {
-            HighlandsBiomes.tallPineForest = new BiomeGenTallPineForest(Config.tallPineForestID).setBiomeName(biomePrefix + "Tall Pine Forest");
+            HighlandsBiomes.tallPineForest = new BiomeGenTallPineForest(Config.tallPineForestID)
+                .setBiomeName(biomePrefix + "Tall Pine Forest");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.tallPineForest);
         }
         if (Config.tropicsID > -1) {
@@ -449,7 +495,8 @@ public class Initializer {
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.tropics);
         }
         if (Config.tropicalIslandsID > -1) {
-            HighlandsBiomes.tropicalIslands = new BiomeGenTropicalIslands(Config.tropicalIslandsID).setBiomeName(biomePrefix + "Tropical Islands");
+            HighlandsBiomes.tropicalIslands = new BiomeGenTropicalIslands(Config.tropicalIslandsID)
+                .setBiomeName(biomePrefix + "Tropical Islands");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.tropicalIslands);
         }
         if (Config.tundraID > -1) {
@@ -457,16 +504,18 @@ public class Initializer {
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.tundra);
         }
         if (Config.woodlandsID > -1) {
-            HighlandsBiomes.woodlands = new BiomeGenWoodlands(Config.woodlandsID).setBiomeName(biomePrefix + "Woodlands");
+            HighlandsBiomes.woodlands = new BiomeGenWoodlands(Config.woodlandsID)
+                .setBiomeName(biomePrefix + "Woodlands");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.woodlands);
 
         }
         if (Config.woodlandMountainsID > -1) {
-            HighlandsBiomes.woodsMountains = new BiomeGenWoodsMountains(Config.woodlandMountainsID).setBiomeName(biomePrefix + "Woodland Mountains");
+            HighlandsBiomes.woodsMountains = new BiomeGenWoodsMountains(Config.woodlandMountainsID)
+                .setBiomeName(biomePrefix + "Woodland Mountains");
             HighlandsBiomes.biomesForHighlands.add(HighlandsBiomes.woodsMountains);
             BiomeManager.removeSpawnBiome(HighlandsBiomes.woodsMountains);
         }
-        //TODO: Oriental Forest Biome
+        // TODO: Oriental Forest Biome
         /**
          * Add a Japanese Biome and Cherry Blosom Trees. orientally themed biome
          * Perhaps combine that with lots of water pools and source blocks and
@@ -476,10 +525,10 @@ public class Initializer {
          * similar to tropics/flying mountains. For custom ore generation, Coal
          * and iron are common to China/Japan, so these would be best.
          */
-        //TODO: Inland Volcano Biome
-        //TODO: replacement for 
+        // TODO: Inland Volcano Biome
+        // TODO: replacement for
 
-        //improved ocean biome
+        // improved ocean biome
         if (Config.ocean2ID > -1) {
             HighlandsBiomes.ocean2 = new BiomeGenOcean2(Config.ocean2ID).setBiomeName(biomePrefix + "Ocean");
             Highlands.improvedOceans = true;
@@ -490,33 +539,47 @@ public class Initializer {
             }
         }
 
-        //sub-biomes
+        // sub-biomes
         if (Config.desertIslandID > -1) {
-            HighlandsBiomes.desertIsland = new BiomeGenDesertIsland(Config.desertIslandID).setBiomeName(biomePrefix + "Desert Island").setHeight(desertIsle);
+            HighlandsBiomes.desertIsland = new BiomeGenDesertIsland(Config.desertIslandID)
+                .setBiomeName(biomePrefix + "Desert Island")
+                .setHeight(desertIsle);
             HighlandsBiomes.subBiomes.add(HighlandsBiomes.desertIsland);
         }
         if (Config.forestIslandID > -1) {
-            HighlandsBiomes.forestIsland = new BiomeGenWoodlands(Config.forestIslandID).setBiomeName(biomePrefix + "Forest Island").setHeight(woodIsle);
+            HighlandsBiomes.forestIsland = new BiomeGenWoodlands(Config.forestIslandID)
+                .setBiomeName(biomePrefix + "Forest Island")
+                .setHeight(woodIsle);
             HighlandsBiomes.subBiomes.add(HighlandsBiomes.forestIsland);
         }
         if (Config.jungleIslandID > -1) {
-            HighlandsBiomes.jungleIsland = new BiomeGenJungle(Config.jungleIslandID, false).setBiomeName(biomePrefix + "Jungle Island").setHeight(woodIsle).setTemperatureRainfall(1.0F, 1.2F);
+            HighlandsBiomes.jungleIsland = new BiomeGenJungle(Config.jungleIslandID, false)
+                .setBiomeName(biomePrefix + "Jungle Island")
+                .setHeight(woodIsle)
+                .setTemperatureRainfall(1.0F, 1.2F);
             HighlandsBiomes.subBiomes.add(HighlandsBiomes.jungleIsland);
         }
         if (Config.volcanoIslandID > -1) {
-            HighlandsBiomes.volcanoIsland = new BiomeGenVolcanoIsland(Config.volcanoIslandID).setBiomeName(biomePrefix + "Volcano Island");
+            HighlandsBiomes.volcanoIsland = new BiomeGenVolcanoIsland(Config.volcanoIslandID)
+                .setBiomeName(biomePrefix + "Volcano Island");
             HighlandsBiomes.subBiomes.add(HighlandsBiomes.volcanoIsland);
         }
         if (Config.snowIslandID > -1) {
-            HighlandsBiomes.snowIsland = new BiomeGenTaiga(Config.snowIslandID, 3).setBiomeName(biomePrefix + "Snow Island").setHeight(woodIsle).setTemperatureRainfall(0.0F, 0.6F);
+            HighlandsBiomes.snowIsland = new BiomeGenTaiga(Config.snowIslandID, 3)
+                .setBiomeName(biomePrefix + "Snow Island")
+                .setHeight(woodIsle)
+                .setTemperatureRainfall(0.0F, 0.6F);
             HighlandsBiomes.subBiomes.add(HighlandsBiomes.snowIsland);
         }
         if (Config.rockIslandID > -1) {
-            HighlandsBiomes.rockIsland = new BiomeGenRockIsland(Config.rockIslandID).setBiomeName(biomePrefix + "Rock Island");
+            HighlandsBiomes.rockIsland = new BiomeGenRockIsland(Config.rockIslandID)
+                .setBiomeName(biomePrefix + "Rock Island");
             HighlandsBiomes.subBiomes.add(HighlandsBiomes.rockIsland);
         }
         if (Config.windyIslandID > -1) {
-            HighlandsBiomes.windyIsland = new BiomeGenOcean(Config.windyIslandID).setBiomeName(biomePrefix + "Windy Island").setHeight(windIsle);
+            HighlandsBiomes.windyIsland = new BiomeGenOcean(Config.windyIslandID)
+                .setBiomeName(biomePrefix + "Windy Island")
+                .setHeight(windIsle);
             HighlandsBiomes.subBiomes.add(HighlandsBiomes.windyIsland);
         }
         if (Config.lakeID > -1) {
@@ -544,15 +607,16 @@ public class Initializer {
             HighlandsBiomes.subBiomes.add(HighlandsBiomes.canyon);
         }
 
-        //border biomes
+        // border biomes
         if (Config.shrublandID > -1) {
-            HighlandsBiomes.shrubland = new BiomeGenShrubland(Config.shrublandID).setBiomeName(biomePrefix + "Shrubland");
+            HighlandsBiomes.shrubland = new BiomeGenShrubland(Config.shrublandID)
+                .setBiomeName(biomePrefix + "Shrubland");
             Highlands.borderBiomeFlag = true;
         }
 
         HighlandsBiomes.biomesForDefault = (ArrayList<BiomeGenBase>) HighlandsBiomes.biomesForHighlands.clone();
 
-        //vanilla biomes
+        // vanilla biomes
         if (Config.plainsGenerate.getBoolean(true)) {
             HighlandsBiomes.biomesForHighlands.add(BiomeGenBase.plains);
         }
@@ -581,308 +645,416 @@ public class Initializer {
 
     public static void initRecipes() {
 
-        //SAPLINGS
-        //Fir Sapling
+        // SAPLINGS
+        // Fir Sapling
         if (HighlandsBlocks.firSapling != null) {
             registerBlock(HighlandsBlocks.firSapling, ItemBlockMetadata.class, "Fir Sapling");
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.firSapling),
-                    new ItemStack(Blocks.sapling, 1, 1), new ItemStack(Blocks.log, 1, 1));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.firSapling),
+                new ItemStack(Blocks.sapling, 1, 1),
+                new ItemStack(Blocks.log, 1, 1));
         }
-        //Acacia Sapling
+        // Acacia Sapling
         if (HighlandsBlocks.acaciaSapling != null) {
             registerBlock(HighlandsBlocks.acaciaSapling, "Acacia Sapling");
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.acaciaSapling),
-                    new ItemStack(Blocks.sapling, 1, 3), new ItemStack(Blocks.log, 1, 0));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.acaciaSapling),
+                new ItemStack(Blocks.sapling, 1, 3),
+                new ItemStack(Blocks.log, 1, 0));
         }
-        //Poplar Sapling
+        // Poplar Sapling
         if (HighlandsBlocks.poplarSapling != null) {
             registerBlock(HighlandsBlocks.poplarSapling, "Poplar Sapling");
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.poplarSapling),
-                    new ItemStack(Blocks.sapling, 1, 2), new ItemStack(Blocks.log, 1, 0));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.poplarSapling),
+                new ItemStack(Blocks.sapling, 1, 2),
+                new ItemStack(Blocks.log, 1, 0));
         }
-        //Sequoia Sapling
+        // Sequoia Sapling
         if (HighlandsBlocks.redwoodSapling != null && HighlandsBlocks.firSapling != null) {
             registerBlock(HighlandsBlocks.redwoodSapling, "Redwood Sapling");
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.redwoodSapling),
-                    new ItemStack(Items.dye, 1, 15), new ItemStack(HighlandsBlocks.firSapling, 1, 0), new ItemStack(Blocks.log, 1, 0));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.redwoodSapling),
+                new ItemStack(Items.dye, 1, 15),
+                new ItemStack(HighlandsBlocks.firSapling, 1, 0),
+                new ItemStack(Blocks.log, 1, 0));
         }
-        //Canopy Tree Sapling
+        // Canopy Tree Sapling
         if (HighlandsBlocks.canopySapling != null) {
             registerBlock(HighlandsBlocks.canopySapling, "Canopy Tree Sapling");
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.canopySapling),
-                    new ItemStack(Blocks.sapling, 1, 3), new ItemStack(Blocks.log, 1, 3));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.canopySapling),
+                new ItemStack(Blocks.sapling, 1, 3),
+                new ItemStack(Blocks.log, 1, 3));
         }
-        //Great Oak Sapling
+        // Great Oak Sapling
         if (HighlandsBlocks.greatOakSapling != null) {
             registerBlock(HighlandsBlocks.greatOakSapling, "Great Oak Sapling");
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.greatOakSapling),
-                    new ItemStack(Blocks.sapling, 1, 0), new ItemStack(Blocks.log, 1, 0));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.greatOakSapling),
+                new ItemStack(Blocks.sapling, 1, 0),
+                new ItemStack(Blocks.log, 1, 0));
         }
-        //Beech Sapling
+        // Beech Sapling
         if (HighlandsBlocks.beechSapling != null) {
             registerBlock(HighlandsBlocks.beechSapling, "Beech Sapling");
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.beechSapling),
-                    new ItemStack(Blocks.sapling, 1, 2), new ItemStack(Blocks.log, 1, 2));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.beechSapling),
+                new ItemStack(Blocks.sapling, 1, 2),
+                new ItemStack(Blocks.log, 1, 2));
         }
-        //Evergreen Bush Sapling
+        // Evergreen Bush Sapling
         if (HighlandsBlocks.evergreenBushSapling != null) {
             registerBlock(HighlandsBlocks.evergreenBushSapling, "Evergreen Bushling");
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.evergreenBushSapling, 2, 0),
-                    new ItemStack(Blocks.sapling, 1, 1), new ItemStack(Items.stick));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.evergreenBushSapling, 2, 0),
+                new ItemStack(Blocks.sapling, 1, 1),
+                new ItemStack(Items.stick));
         }
-        //Deciduous Bush Sapling
+        // Deciduous Bush Sapling
         if (HighlandsBlocks.deciduousBushSapling != null) {
             registerBlock(HighlandsBlocks.deciduousBushSapling, "Deciduous Bushling");
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.deciduousBushSapling, 2, 0),
-                    new ItemStack(Blocks.sapling, 1, 0), new ItemStack(Items.stick));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.deciduousBushSapling, 2, 0),
+                new ItemStack(Blocks.sapling, 1, 0),
+                new ItemStack(Items.stick));
         }
-        //Palm Sapling
+        // Palm Sapling
         if (HighlandsBlocks.palmSapling != null) {
             registerBlock(HighlandsBlocks.palmSapling, "Palm Sapling");
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.palmSapling),
-                    new ItemStack(Blocks.sapling, 1, 3), new ItemStack(Blocks.log, 1, 2));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.palmSapling),
+                new ItemStack(Blocks.sapling, 1, 3),
+                new ItemStack(Blocks.log, 1, 2));
         }
-        //Dead Tree Sapling
+        // Dead Tree Sapling
         if (HighlandsBlocks.deadSapling != null) {
             registerBlock(HighlandsBlocks.deadSapling, "Dead Tree Sapling");
         }
-        //Ironwood Sapling
-        if (HighlandsBlocks.ironwoodSapling != null && HighlandsBlocks.beechSapling != null && HighlandsBlocks.greatOakSapling != null
-                && HighlandsBlocks.redwoodSapling != null && HighlandsBlocks.canopySapling != null) {
+        // Ironwood Sapling
+        if (HighlandsBlocks.ironwoodSapling != null && HighlandsBlocks.beechSapling != null
+            && HighlandsBlocks.greatOakSapling != null
+            && HighlandsBlocks.redwoodSapling != null
+            && HighlandsBlocks.canopySapling != null) {
             registerBlock(HighlandsBlocks.ironwoodSapling, "Ironwood Sapling");
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.ironwoodSapling),
-                    new ItemStack(HighlandsBlocks.redwoodSapling, 1, 0), new ItemStack(HighlandsBlocks.greatOakSapling, 1, 0),
-                    new ItemStack(HighlandsBlocks.canopySapling, 1, 0), new ItemStack(HighlandsBlocks.beechSapling, 1, 0), new ItemStack(Blocks.iron_block));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.ironwoodSapling),
+                new ItemStack(HighlandsBlocks.redwoodSapling, 1, 0),
+                new ItemStack(HighlandsBlocks.greatOakSapling, 1, 0),
+                new ItemStack(HighlandsBlocks.canopySapling, 1, 0),
+                new ItemStack(HighlandsBlocks.beechSapling, 1, 0),
+                new ItemStack(Blocks.iron_block));
         }
-        //Mangrove Sapling
+        // Mangrove Sapling
         if (HighlandsBlocks.mangroveSapling != null) {
             registerBlock(HighlandsBlocks.mangroveSapling, "Mangrove Sapling");
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.mangroveSapling),
-                    new ItemStack(Blocks.sapling, 1, 2), new ItemStack(Blocks.log, 1, 3));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.mangroveSapling),
+                new ItemStack(Blocks.sapling, 1, 2),
+                new ItemStack(Blocks.log, 1, 3));
         }
-        //Ash Sapling
+        // Ash Sapling
         if (HighlandsBlocks.ashSapling != null) {
             registerBlock(HighlandsBlocks.ashSapling, "Ash Sapling");
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.ashSapling),
-                    new ItemStack(HighlandsBlocks.greatOakSapling, 1, 0), new ItemStack(Blocks.log, 1, 3));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.ashSapling),
+                new ItemStack(HighlandsBlocks.greatOakSapling, 1, 0),
+                new ItemStack(Blocks.log, 1, 3));
         }
-        //Orange Sapling
+        // Orange Sapling
         if (HighlandsBlocks.autumnOrangeSapling != null) {
             registerBlock(HighlandsBlocks.autumnOrangeSapling, "Orange Autumn Sapling");
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.autumnOrangeSapling),
-                    new ItemStack(Blocks.sapling, 1, 0), new ItemStack(Items.dye, 1, 14));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.autumnOrangeSapling),
+                new ItemStack(Blocks.sapling, 1, 0),
+                new ItemStack(Items.dye, 1, 14));
         }
-        //Yellow Sapling
+        // Yellow Sapling
         if (HighlandsBlocks.autumnYellowSapling != null) {
             registerBlock(HighlandsBlocks.autumnYellowSapling, "Yellow Autumn Sapling");
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.autumnYellowSapling), new ItemStack(Blocks.sapling, 1, 0), new ItemStack(Items.dye, 1, 11));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.autumnYellowSapling),
+                new ItemStack(Blocks.sapling, 1, 0),
+                new ItemStack(Items.dye, 1, 11));
         }
-        //Japanese Maple Sapling
+        // Japanese Maple Sapling
         if (HighlandsBlocks.japaneseMapleSapling != null) {
             registerBlock(HighlandsBlocks.japaneseMapleSapling, "Japanese Maple Sapling");
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.japaneseMapleSapling), new ItemStack(Blocks.sapling, 1, 0), new ItemStack(Items.dye, 1, 15));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.japaneseMapleSapling),
+                new ItemStack(Blocks.sapling, 1, 0),
+                new ItemStack(Items.dye, 1, 15));
         }
 
-        //WOODS
-        //Fir Log
+        // WOODS
+        // Fir Log
         if (HighlandsBlocks.firWood != null) {
             registerBlock(HighlandsBlocks.firWood, "Fir Log");
-            OreDictionary.registerOre("logWood", new ItemStack(HighlandsBlocks.firWood, 1, OreDictionary.WILDCARD_VALUE));
-            GameRegistry.addShapelessRecipe(new ItemStack(Blocks.planks, 4, 1), new ItemStack(HighlandsBlocks.firWood, 1, 0));
+            OreDictionary
+                .registerOre("logWood", new ItemStack(HighlandsBlocks.firWood, 1, OreDictionary.WILDCARD_VALUE));
+            GameRegistry
+                .addShapelessRecipe(new ItemStack(Blocks.planks, 4, 1), new ItemStack(HighlandsBlocks.firWood, 1, 0));
             GameRegistry.addSmelting(HighlandsBlocks.firWood, new ItemStack(Items.coal, 1, 1), 0.15F);
         }
-        //Acacia Log
+        // Acacia Log
         if (HighlandsBlocks.acaciaWood != null) {
             registerBlock(HighlandsBlocks.acaciaWood, "Acacia Log");
-            OreDictionary.registerOre("logWood", new ItemStack(HighlandsBlocks.acaciaWood, 1, OreDictionary.WILDCARD_VALUE));
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.hlplanks, 4, 0), new ItemStack(HighlandsBlocks.acaciaWood, 1, 0));
+            OreDictionary
+                .registerOre("logWood", new ItemStack(HighlandsBlocks.acaciaWood, 1, OreDictionary.WILDCARD_VALUE));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.hlplanks, 4, 0),
+                new ItemStack(HighlandsBlocks.acaciaWood, 1, 0));
             GameRegistry.addSmelting(HighlandsBlocks.acaciaWood, new ItemStack(Items.coal, 1, 1), 0.15F);
         }
-        //Poplar Log
+        // Poplar Log
         if (HighlandsBlocks.poplarWood != null) {
             registerBlock(HighlandsBlocks.poplarWood, "Poplar Log");
-            OreDictionary.registerOre("logWood", new ItemStack(HighlandsBlocks.poplarWood, 1, OreDictionary.WILDCARD_VALUE));
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.hlplanks, 4, 1), new ItemStack(HighlandsBlocks.poplarWood, 1, 0));
+            OreDictionary
+                .registerOre("logWood", new ItemStack(HighlandsBlocks.poplarWood, 1, OreDictionary.WILDCARD_VALUE));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.hlplanks, 4, 1),
+                new ItemStack(HighlandsBlocks.poplarWood, 1, 0));
             GameRegistry.addSmelting(HighlandsBlocks.poplarWood, new ItemStack(Items.coal, 1, 1), 0.15F);
         }
-        //Sequoia Log
+        // Sequoia Log
         if (HighlandsBlocks.redwoodWood != null) {
             registerBlock(HighlandsBlocks.redwoodWood, "Redwood Log");
-            OreDictionary.registerOre("logWood", new ItemStack(HighlandsBlocks.redwoodWood, 1, OreDictionary.WILDCARD_VALUE));
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.hlplanks, 4, 2), new ItemStack(HighlandsBlocks.redwoodWood, 1, 0));
+            OreDictionary
+                .registerOre("logWood", new ItemStack(HighlandsBlocks.redwoodWood, 1, OreDictionary.WILDCARD_VALUE));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.hlplanks, 4, 2),
+                new ItemStack(HighlandsBlocks.redwoodWood, 1, 0));
             GameRegistry.addSmelting(HighlandsBlocks.redwoodWood, new ItemStack(Items.coal, 1, 1), 0.15F);
         }
-        //Canopy Tree Log
+        // Canopy Tree Log
         if (HighlandsBlocks.canopyWood != null) {
             registerBlock(HighlandsBlocks.canopyWood, "Canopy Tree Log");
-            OreDictionary.registerOre("logWood", new ItemStack(HighlandsBlocks.canopyWood, 1, OreDictionary.WILDCARD_VALUE));
-            GameRegistry.addShapelessRecipe(new ItemStack(Blocks.planks, 4, 2), new ItemStack(HighlandsBlocks.canopyWood, 1, 0));
+            OreDictionary
+                .registerOre("logWood", new ItemStack(HighlandsBlocks.canopyWood, 1, OreDictionary.WILDCARD_VALUE));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(Blocks.planks, 4, 2),
+                new ItemStack(HighlandsBlocks.canopyWood, 1, 0));
             GameRegistry.addSmelting(HighlandsBlocks.canopyWood, new ItemStack(Items.coal, 1, 1), 0.15F);
         }
-        //Mangrove Log
+        // Mangrove Log
         if (HighlandsBlocks.mangroveWood != null) {
             registerBlock(HighlandsBlocks.mangroveWood, "Mangrove Log");
-            OreDictionary.registerOre("logWood", new ItemStack(HighlandsBlocks.mangroveWood, 1, OreDictionary.WILDCARD_VALUE));
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.hlplanks, 4, 3), new ItemStack(HighlandsBlocks.mangroveWood, 1, 0));
+            OreDictionary
+                .registerOre("logWood", new ItemStack(HighlandsBlocks.mangroveWood, 1, OreDictionary.WILDCARD_VALUE));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.hlplanks, 4, 3),
+                new ItemStack(HighlandsBlocks.mangroveWood, 1, 0));
             GameRegistry.addSmelting(HighlandsBlocks.mangroveWood, new ItemStack(Items.coal, 1, 1), 0.15F);
         }
-        //Ash Log
+        // Ash Log
         if (HighlandsBlocks.ashWood != null) {
             registerBlock(HighlandsBlocks.ashWood, "Ash Log");
-            OreDictionary.registerOre("logWood", new ItemStack(HighlandsBlocks.ashWood, 1, OreDictionary.WILDCARD_VALUE));
-            GameRegistry.addShapelessRecipe(new ItemStack(Blocks.planks, 4, 0), new ItemStack(HighlandsBlocks.ashWood, 1, 0));
+            OreDictionary
+                .registerOre("logWood", new ItemStack(HighlandsBlocks.ashWood, 1, OreDictionary.WILDCARD_VALUE));
+            GameRegistry
+                .addShapelessRecipe(new ItemStack(Blocks.planks, 4, 0), new ItemStack(HighlandsBlocks.ashWood, 1, 0));
             GameRegistry.addSmelting(HighlandsBlocks.ashWood, new ItemStack(Items.coal, 1, 1), 0.15F);
         }
-        //Palm Log
+        // Palm Log
         if (HighlandsBlocks.palmWood != null) {
             registerBlock(HighlandsBlocks.palmWood, "Palm Log");
-            OreDictionary.registerOre("logWood", new ItemStack(HighlandsBlocks.palmWood, 1, OreDictionary.WILDCARD_VALUE));
-            GameRegistry.addShapelessRecipe(new ItemStack(Blocks.planks, 4, 0), new ItemStack(HighlandsBlocks.palmWood, 1, 0));
+            OreDictionary
+                .registerOre("logWood", new ItemStack(HighlandsBlocks.palmWood, 1, OreDictionary.WILDCARD_VALUE));
+            GameRegistry
+                .addShapelessRecipe(new ItemStack(Blocks.planks, 4, 0), new ItemStack(HighlandsBlocks.palmWood, 1, 0));
             GameRegistry.addSmelting(HighlandsBlocks.palmWood, new ItemStack(Items.coal, 1, 1), 0.15F);
         }
-        //Ironwood Log
+        // Ironwood Log
         if (HighlandsBlocks.ironWood != null) {
             registerBlock(HighlandsBlocks.ironWood, "Ironwood Log");
-            OreDictionary.registerOre("logWood", new ItemStack(HighlandsBlocks.ironWood, 1, OreDictionary.WILDCARD_VALUE));
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.hlplanks, 4, 3), new ItemStack(HighlandsBlocks.ironWood, 1, 0));
+            OreDictionary
+                .registerOre("logWood", new ItemStack(HighlandsBlocks.ironWood, 1, OreDictionary.WILDCARD_VALUE));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.hlplanks, 4, 3),
+                new ItemStack(HighlandsBlocks.ironWood, 1, 0));
             GameRegistry.addSmelting(HighlandsBlocks.ironWood, new ItemStack(Items.coal, 1, 1), 0.15F);
         }
 
-        //Japanese Maple Log
+        // Japanese Maple Log
         if (HighlandsBlocks.japaneseMapleWood != null) {
             registerBlock(HighlandsBlocks.japaneseMapleWood, "Japanese Maple Log");
-            OreDictionary.registerOre("logWood", new ItemStack(HighlandsBlocks.japaneseMapleWood, 1, OreDictionary.WILDCARD_VALUE));
-            GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.hlplanks, 4, 3), new ItemStack(HighlandsBlocks.japaneseMapleWood, 1, 0));
+            OreDictionary.registerOre(
+                "logWood",
+                new ItemStack(HighlandsBlocks.japaneseMapleWood, 1, OreDictionary.WILDCARD_VALUE));
+            GameRegistry.addShapelessRecipe(
+                new ItemStack(HighlandsBlocks.hlplanks, 4, 3),
+                new ItemStack(HighlandsBlocks.japaneseMapleWood, 1, 0));
             GameRegistry.addSmelting(HighlandsBlocks.japaneseMapleWood, new ItemStack(Items.coal, 1, 1), 0.15F);
         }
 
-        //Highlands Planks
+        // Highlands Planks
         if (HighlandsBlocks.hlplanks != null) {
-            OreDictionary.registerOre("plankWood", new ItemStack(HighlandsBlocks.hlplanks, 1, OreDictionary.WILDCARD_VALUE));
+            OreDictionary
+                .registerOre("plankWood", new ItemStack(HighlandsBlocks.hlplanks, 1, OreDictionary.WILDCARD_VALUE));
         }
 
-        //Planks - stairs
+        // Planks - stairs
         if (HighlandsBlocks.hlplanks != null && HighlandsBlocks.hlplankstairs0 != null) {
-            GameRegistry.addRecipe(new ItemStack(HighlandsBlocks.hlplankstairs0, 4), new Object[]{"B  ", "BB ", "BBB", Character.valueOf('B'), new ItemStack(HighlandsBlocks.hlplanks, 1, 0)});
+            GameRegistry.addRecipe(
+                new ItemStack(HighlandsBlocks.hlplankstairs0, 4),
+                new Object[] { "B  ", "BB ", "BBB", Character.valueOf('B'),
+                    new ItemStack(HighlandsBlocks.hlplanks, 1, 0) });
         }
         if (HighlandsBlocks.hlplanks != null && HighlandsBlocks.hlplankstairs1 != null) {
-            GameRegistry.addRecipe(new ItemStack(HighlandsBlocks.hlplankstairs1, 4), new Object[]{"B  ", "BB ", "BBB", Character.valueOf('B'), new ItemStack(HighlandsBlocks.hlplanks, 1, 1)});
+            GameRegistry.addRecipe(
+                new ItemStack(HighlandsBlocks.hlplankstairs1, 4),
+                new Object[] { "B  ", "BB ", "BBB", Character.valueOf('B'),
+                    new ItemStack(HighlandsBlocks.hlplanks, 1, 1) });
         }
         if (HighlandsBlocks.hlplanks != null && HighlandsBlocks.hlplankstairs2 != null) {
-            GameRegistry.addRecipe(new ItemStack(HighlandsBlocks.hlplankstairs2, 4), new Object[]{"B  ", "BB ", "BBB", Character.valueOf('B'), new ItemStack(HighlandsBlocks.hlplanks, 1, 2)});
+            GameRegistry.addRecipe(
+                new ItemStack(HighlandsBlocks.hlplankstairs2, 4),
+                new Object[] { "B  ", "BB ", "BBB", Character.valueOf('B'),
+                    new ItemStack(HighlandsBlocks.hlplanks, 1, 2) });
         }
         if (HighlandsBlocks.hlplanks != null && HighlandsBlocks.hlplankstairs3 != null) {
-            GameRegistry.addRecipe(new ItemStack(HighlandsBlocks.hlplankstairs3, 4), new Object[]{"B  ", "BB ", "BBB", Character.valueOf('B'), new ItemStack(HighlandsBlocks.hlplanks, 1, 3)});
+            GameRegistry.addRecipe(
+                new ItemStack(HighlandsBlocks.hlplankstairs3, 4),
+                new Object[] { "B  ", "BB ", "BBB", Character.valueOf('B'),
+                    new ItemStack(HighlandsBlocks.hlplanks, 1, 3) });
         }
 
-        //Planks - half blocks
+        // Planks - half blocks
         if (HighlandsBlocks.hlplanks != null && HighlandsBlocks.hlplankhalf != null) {
-            GameRegistry.addRecipe(new ItemStack(HighlandsBlocks.hlplankhalf, 6, 0), new Object[]{"BBB", Character.valueOf('B'), new ItemStack(HighlandsBlocks.hlplanks, 1, 0)});
-            GameRegistry.addRecipe(new ItemStack(HighlandsBlocks.hlplankhalf, 6, 1), new Object[]{"BBB", Character.valueOf('B'), new ItemStack(HighlandsBlocks.hlplanks, 1, 1)});
-            GameRegistry.addRecipe(new ItemStack(HighlandsBlocks.hlplankhalf, 6, 2), new Object[]{"BBB", Character.valueOf('B'), new ItemStack(HighlandsBlocks.hlplanks, 1, 2)});
-            GameRegistry.addRecipe(new ItemStack(HighlandsBlocks.hlplankhalf, 6, 3), new Object[]{"BBB", Character.valueOf('B'), new ItemStack(HighlandsBlocks.hlplanks, 1, 3)});
+            GameRegistry.addRecipe(
+                new ItemStack(HighlandsBlocks.hlplankhalf, 6, 0),
+                new Object[] { "BBB", Character.valueOf('B'), new ItemStack(HighlandsBlocks.hlplanks, 1, 0) });
+            GameRegistry.addRecipe(
+                new ItemStack(HighlandsBlocks.hlplankhalf, 6, 1),
+                new Object[] { "BBB", Character.valueOf('B'), new ItemStack(HighlandsBlocks.hlplanks, 1, 1) });
+            GameRegistry.addRecipe(
+                new ItemStack(HighlandsBlocks.hlplankhalf, 6, 2),
+                new Object[] { "BBB", Character.valueOf('B'), new ItemStack(HighlandsBlocks.hlplanks, 1, 2) });
+            GameRegistry.addRecipe(
+                new ItemStack(HighlandsBlocks.hlplankhalf, 6, 3),
+                new Object[] { "BBB", Character.valueOf('B'), new ItemStack(HighlandsBlocks.hlplanks, 1, 3) });
 
-            GameRegistry.addRecipe(new ItemStack(HighlandsBlocks.hlplanks, 1, 0), new Object[]{"P", "P", Character.valueOf('P'), new ItemStack(HighlandsBlocks.hlplankhalf, 1, 0)});
-            GameRegistry.addRecipe(new ItemStack(HighlandsBlocks.hlplanks, 1, 1), new Object[]{"P", "P", Character.valueOf('P'), new ItemStack(HighlandsBlocks.hlplankhalf, 1, 1)});
-            GameRegistry.addRecipe(new ItemStack(HighlandsBlocks.hlplanks, 1, 2), new Object[]{"P", "P", Character.valueOf('P'), new ItemStack(HighlandsBlocks.hlplankhalf, 1, 2)});
-            GameRegistry.addRecipe(new ItemStack(HighlandsBlocks.hlplanks, 1, 3), new Object[]{"P", "P", Character.valueOf('P'), new ItemStack(HighlandsBlocks.hlplankhalf, 1, 3)});
+            GameRegistry.addRecipe(
+                new ItemStack(HighlandsBlocks.hlplanks, 1, 0),
+                new Object[] { "P", "P", Character.valueOf('P'), new ItemStack(HighlandsBlocks.hlplankhalf, 1, 0) });
+            GameRegistry.addRecipe(
+                new ItemStack(HighlandsBlocks.hlplanks, 1, 1),
+                new Object[] { "P", "P", Character.valueOf('P'), new ItemStack(HighlandsBlocks.hlplankhalf, 1, 1) });
+            GameRegistry.addRecipe(
+                new ItemStack(HighlandsBlocks.hlplanks, 1, 2),
+                new Object[] { "P", "P", Character.valueOf('P'), new ItemStack(HighlandsBlocks.hlplankhalf, 1, 2) });
+            GameRegistry.addRecipe(
+                new ItemStack(HighlandsBlocks.hlplanks, 1, 3),
+                new Object[] { "P", "P", Character.valueOf('P'), new ItemStack(HighlandsBlocks.hlplankhalf, 1, 3) });
         }
-        //Planks - double half blocks
+        // Planks - double half blocks
         if (HighlandsBlocks.hlplanks != null && HighlandsBlocks.hlplankhalfdouble != null) {
-            //GameRegistry.registerBlock(HighlandsBlocks.hlplankhalfdouble, ItemBlockMetadata.class, "hl_woodDoubleSlab");
+            // GameRegistry.registerBlock(HighlandsBlocks.hlplankhalfdouble, ItemBlockMetadata.class,
+            // "hl_woodDoubleSlab");
         }
 
-        //LEAVES
-        //Fir Leaves
+        // LEAVES
+        // Fir Leaves
         if (HighlandsBlocks.firLeaves != null) {
             registerBlock(HighlandsBlocks.firLeaves, "Fir Leaves");
         }
-        //Acacia Leaves
+        // Acacia Leaves
         if (HighlandsBlocks.acaciaLeaves != null) {
             registerBlock(HighlandsBlocks.acaciaLeaves, "Acacia Leaves");
         }
-        //Poplar Leaves
+        // Poplar Leaves
         if (HighlandsBlocks.poplarLeaves != null) {
             registerBlock(HighlandsBlocks.poplarLeaves, "Poplar Leaves");
         }
-        //Sequoia Leaves
+        // Sequoia Leaves
         if (HighlandsBlocks.redwoodLeaves != null && HighlandsBlocks.firLeaves != null) {
             registerBlock(HighlandsBlocks.redwoodLeaves, "Redwood Leaves");
         }
-        //Canopy Tree Leaves
+        // Canopy Tree Leaves
         if (HighlandsBlocks.canopyLeaves != null) {
             registerBlock(HighlandsBlocks.canopyLeaves, "Canopy Tree Leaves");
         }
-        //Ironwood Leaves
+        // Ironwood Leaves
         if (HighlandsBlocks.ironwoodLeaves != null) {
             registerBlock(HighlandsBlocks.ironwoodLeaves, "Ironwood Leaves");
         }
-        //Mangrove Leaves
+        // Mangrove Leaves
         if (HighlandsBlocks.mangroveLeaves != null) {
             registerBlock(HighlandsBlocks.mangroveLeaves, "Mangrove Leaves");
         }
-        //Ash Leaves
+        // Ash Leaves
         if (HighlandsBlocks.ashLeaves != null) {
             registerBlock(HighlandsBlocks.ashLeaves, "Ash Leaves");
         }
-        //Palm Leaves
+        // Palm Leaves
         if (HighlandsBlocks.palmLeaves != null) {
             registerBlock(HighlandsBlocks.palmLeaves, "Palm Leaves");
         }
-        //Yellow Leaves
+        // Yellow Leaves
         if (HighlandsBlocks.autumnOrangeLeaves != null) {
             registerBlock(HighlandsBlocks.autumnOrangeLeaves, "Yellow Autumn Leaves");
         }
-        //Orange Leaves
+        // Orange Leaves
         if (HighlandsBlocks.autumnYellowLeaves != null) {
             registerBlock(HighlandsBlocks.autumnYellowLeaves, "Orange Autumn Leaves");
         }
-        //Japanese Maple Leaves
+        // Japanese Maple Leaves
         if (HighlandsBlocks.japaneseMapleLeaves != null) {
             registerBlock(HighlandsBlocks.japaneseMapleLeaves, "Japanese Maple Leaves");
         }
 
-        //PLANTS
-        //Blue Flower
+        // PLANTS
+        // Blue Flower
         if (HighlandsBlocks.blueFlower != null) {
             registerBlock(HighlandsBlocks.blueFlower, "Blue Flower");
-            GameRegistry.addShapelessRecipe(new ItemStack(Items.dye, 1, 6), new ItemStack(HighlandsBlocks.blueFlower, 1, 0));
+            GameRegistry
+                .addShapelessRecipe(new ItemStack(Items.dye, 1, 6), new ItemStack(HighlandsBlocks.blueFlower, 1, 0));
         }
         if (HighlandsBlocks.leafyFern != null) {
             registerBlock(HighlandsBlocks.leafyFern, "Leafy Fern");
-            GameRegistry.addShapelessRecipe(new ItemStack(Items.dye, 1, 10), new ItemStack(HighlandsBlocks.leafyFern, 1, 0));
+            GameRegistry
+                .addShapelessRecipe(new ItemStack(Items.dye, 1, 10), new ItemStack(HighlandsBlocks.leafyFern, 1, 0));
         }
         if (HighlandsBlocks.whiteFlower != null) {
             registerBlock(HighlandsBlocks.whiteFlower, "White Flower");
-            GameRegistry.addShapelessRecipe(new ItemStack(Items.dye, 1, 7), new ItemStack(HighlandsBlocks.whiteFlower, 1, 0));
+            GameRegistry
+                .addShapelessRecipe(new ItemStack(Items.dye, 1, 7), new ItemStack(HighlandsBlocks.whiteFlower, 1, 0));
         }
         if (HighlandsBlocks.cattail != null) {
             registerBlock(HighlandsBlocks.cattail, "Cattail");
-            GameRegistry.addShapelessRecipe(new ItemStack(Items.paper, 1, 0), new ItemStack(HighlandsBlocks.cattail, 1, 0));
+            GameRegistry
+                .addShapelessRecipe(new ItemStack(Items.paper, 1, 0), new ItemStack(HighlandsBlocks.cattail, 1, 0));
         }
         if (HighlandsBlocks.lavender != null) {
             registerBlock(HighlandsBlocks.lavender, "Lavender");
-            GameRegistry.addShapelessRecipe(new ItemStack(Items.dye, 1, 5), new ItemStack(HighlandsBlocks.lavender, 1, 0));
+            GameRegistry
+                .addShapelessRecipe(new ItemStack(Items.dye, 1, 5), new ItemStack(HighlandsBlocks.lavender, 1, 0));
         }
         if (HighlandsBlocks.raspberryBush != null) {
             registerBlock(HighlandsBlocks.raspberryBush, "Raspberry Bush");
             if (HighlandsBlocks.berries != null) {
-                GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.berries, 1, 0), new ItemStack(HighlandsBlocks.raspberryBush, 1, 0));
+                GameRegistry.addShapelessRecipe(
+                    new ItemStack(HighlandsBlocks.berries, 1, 0),
+                    new ItemStack(HighlandsBlocks.raspberryBush, 1, 0));
             }
         }
         if (HighlandsBlocks.blueberryBush != null) {
             registerBlock(HighlandsBlocks.blueberryBush, "Blueberry Bush");
             if (HighlandsBlocks.berries != null) {
-                GameRegistry.addShapelessRecipe(new ItemStack(HighlandsBlocks.berries, 1, 0), new ItemStack(HighlandsBlocks.blueberryBush, 1, 0));
+                GameRegistry.addShapelessRecipe(
+                    new ItemStack(HighlandsBlocks.berries, 1, 0),
+                    new ItemStack(HighlandsBlocks.blueberryBush, 1, 0));
             }
         }
         if (HighlandsBlocks.thornbush != null) {
             registerBlock(HighlandsBlocks.thornbush, "Thornbush");
-            GameRegistry.addShapelessRecipe(new ItemStack(Items.stick, 2, 0), new ItemStack(HighlandsBlocks.thornbush, 1, 0));
+            GameRegistry
+                .addShapelessRecipe(new ItemStack(Items.stick, 2, 0), new ItemStack(HighlandsBlocks.thornbush, 1, 0));
         }
         if (HighlandsBlocks.cotton != null) {
             registerBlock(HighlandsBlocks.cotton, "Cotton Plant");
-            GameRegistry.addShapelessRecipe(new ItemStack(Items.string, 1, 0), new ItemStack(HighlandsBlocks.cotton, 1, 0));
+            GameRegistry
+                .addShapelessRecipe(new ItemStack(Items.string, 1, 0), new ItemStack(HighlandsBlocks.cotton, 1, 0));
         }
 
     }
@@ -895,7 +1067,7 @@ public class Initializer {
         GameRegistry.registerBlock(block, itemBlockClass, name);
     }
 
-    //sets up sub-biome lists after all biomes are initialized.
+    // sets up sub-biome lists after all biomes are initialized.
     public static void setUpAllSubBiomes() {
         ArrayList<BiomeGenBase> enabledBiomes = new ArrayList<BiomeGenBase>();
         for (BiomeGenBase b : HighlandsBiomes.biomesForHighlands) {

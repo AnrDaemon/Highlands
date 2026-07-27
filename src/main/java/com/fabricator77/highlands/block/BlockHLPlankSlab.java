@@ -1,14 +1,9 @@
 package com.fabricator77.highlands.block;
 
-import com.fabricator77.highlands.Highlands;
-import com.fabricator77.highlands.api.HighlandsBlocks;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockSlab;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -19,14 +14,20 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
+import com.fabricator77.highlands.Highlands;
+import com.fabricator77.highlands.api.HighlandsBlocks;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 public class BlockHLPlankSlab extends BlockSlab {
 
-    //protected final boolean isDoubleSlab;
+    // protected final boolean isDoubleSlab;
     private Block modelBlock;
 
     public BlockHLPlankSlab(boolean isDouble, Block model) {
         super(isDouble, model.getMaterial());
-        //isDoubleSlab = isDouble;
+        // isDoubleSlab = isDouble;
         modelBlock = model;
         if (!isDouble) {
             this.setCreativeTab(Highlands.tabHighlands);
@@ -46,7 +47,7 @@ public class BlockHLPlankSlab extends BlockSlab {
     }
 
     @Override
-    public String getFullSlabName(int metadata) {
+    public String func_150002_b(int metadata) {
         if (metadata < 0 || metadata >= BlockHighlandsPlanks.woodType.length) {
             metadata = 0;
         }
@@ -70,12 +71,11 @@ public class BlockHLPlankSlab extends BlockSlab {
 
     @SideOnly(Side.CLIENT)
     @Override
-    public void registerIcons(IIconRegister p_149651_1_) {
-    }
+    public void registerBlockIcons(IIconRegister p_149651_1_) {}
 
     // double slab code
     public boolean isDoubleSlab() {
-        return isFullBlock;
+        return this.isOpaqueCube();
     }
 
     @Override
@@ -84,7 +84,7 @@ public class BlockHLPlankSlab extends BlockSlab {
     }
 
     public int slabsDropped() {
-        if (this.isFullBlock) {
+        if (this.isOpaqueCube()) {
             return 2;
         } else {
             return 1;
@@ -102,7 +102,9 @@ public class BlockHLPlankSlab extends BlockSlab {
     }
 
     @Override
-    public int onBlockPlaced(World world, int x, int y, int z, int metadata, float p_149660_6_, float p_149660_7_, float p_149660_8_, int p_149660_9_) {
-        return this.isFullBlock ? p_149660_9_ : (metadata != 0 && (metadata == 1 || (double) p_149660_7_ <= 0.5D) ? p_149660_9_ : p_149660_9_ | 8);
+    public int onBlockPlaced(World world, int x, int y, int z, int metadata, float p_149660_6_, float p_149660_7_,
+        float p_149660_8_, int p_149660_9_) {
+        return this.isOpaqueCube() ? p_149660_9_
+            : (metadata != 0 && (metadata == 1 || (double) p_149660_7_ <= 0.5D) ? p_149660_9_ : p_149660_9_ | 8);
     }
 }

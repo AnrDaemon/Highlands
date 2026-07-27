@@ -1,22 +1,19 @@
 package com.fabricator77.highlands.block;
 
-import com.fabricator77.highlands.Highlands;
-
 import java.util.List;
-import java.util.Map;
-import java.util.Random;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLog;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.Direction;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
+
+import com.fabricator77.highlands.Highlands;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -25,10 +22,7 @@ public class BlockHighlandsLog2 extends BlockLog {
     /**
      * The type of tree this log came from.
      */
-    private String[] treeNames
-            = {
-                "Hedge",
-                "JapaneseMaple",};
+    private String[] treeNames = { "Hedge", "JapaneseMaple", };
     private int treeType;
 
     @SideOnly(Side.CLIENT)
@@ -40,12 +34,14 @@ public class BlockHighlandsLog2 extends BlockLog {
         super();
         this.treeType = type;
         this.setCreativeTab(Highlands.tabHighlands);
-        //setBurnProperties(this.blockID, 5, 5);
+        // setBurnProperties(this.blockID, 5, 5);
     }
 
     @Override
-    public boolean onBlockActivated(World par1World, int par2, int par3, int par4, EntityPlayer player, int par6, float par7, float par8, float par9) {
-        if (player.inventory.getCurrentItem() != null && player.inventory.getCurrentItem().getCurrentDurability() == 3 && player.inventory.getCurrentItem() == new ItemStack(Items.dye)) {
+    public boolean onBlockActivated(World par1World, int par2, int par3, int par4, EntityPlayer player, int par6,
+        float par7, float par8, float par9) {
+        if (player.inventory.getCurrentItem() != null && player.inventory.getCurrentItem()
+            .getItemDamage() == 3 && player.inventory.getCurrentItem() == new ItemStack(Items.dye)) {
 
         }
         return false;
@@ -74,7 +70,9 @@ public class BlockHighlandsLog2 extends BlockLog {
     public IIcon getBlockTextureFromSideAndMetadata(int par1, int par2) {
         int k = par2 & 12;
         int l = par2 & 3;
-        return k == 0 && (par1 == 1 || par1 == 0) ? this.tree_top : (k == 4 && (par1 == 5 || par1 == 4) ? this.tree_top : (k == 8 && (par1 == 2 || par1 == 3) ? this.tree_top : this.tree_side));
+        return k == 0 && (par1 == 1 || par1 == 0) ? this.tree_top
+            : (k == 4 && (par1 == 5 || par1 == 4) ? this.tree_top
+                : (k == 8 && (par1 == 2 || par1 == 3) ? this.tree_top : this.tree_side));
     }
 
     public IIcon getIcon(int par1, int par2) {
@@ -113,38 +111,40 @@ public class BlockHighlandsLog2 extends BlockLog {
         this.tree_side = par1IconRegister.registerIcon("Highlands:log" + treeNames[treeType] + "Side");
     }
 
-    //TODO- mfr isn't for 1.7.x yet
+    // TODO- mfr isn't for 1.7.x yet
     //// MFR : IFactoryHarvestable
-//	@Override
-//	public int getPlantId() {
-//		return blockID;
-//	}
-//
-//	@Override
-//	public HarvestType getHarvestType() {
-//		return HarvestType.Tree;
-//	}
-//
-//	@Override
-//	public boolean breakBlock() {
-//		return true;
-//	}
-//
-//	@Override
-//	public boolean canBeHarvested(World world, Map<String, Boolean> harvesterSettings, int x, int y, int z) {
-//		return world.getBlockId(x,y,z) == blockID;
-//	}
-//
-//	@Override
-//	public List<ItemStack> getDrops(World world, Random rand, Map<String, Boolean> harvesterSettings, int x, int y, int z) {
-//		return Block.blocksList[ world.getBlockId(x,y,z) ].getBlockDropped(world, x,y,z, world.getBlockMetadata(x,y,z), 0);
-//	}
-//
-//	@Override
-//	public void preHarvest(World world, int x, int y, int z) {
-//	}
-//
-//	@Override
-//	public void postHarvest(World world, int x, int y, int z) {
-//	}
+    // @Override
+    // public int getPlantId() {
+    // return blockID;
+    // }
+    //
+    // @Override
+    // public HarvestType getHarvestType() {
+    // return HarvestType.Tree;
+    // }
+    //
+    // @Override
+    // public boolean breakBlock() {
+    // return true;
+    // }
+    //
+    // @Override
+    // public boolean canBeHarvested(World world, Map<String, Boolean> harvesterSettings, int x, int y, int z) {
+    // return world.getBlockId(x,y,z) == blockID;
+    // }
+    //
+    // @Override
+    // public List<ItemStack> getDrops(World world, Random rand, Map<String, Boolean> harvesterSettings, int x, int y,
+    // int z) {
+    // return Block.blocksList[ world.getBlockId(x,y,z) ].getBlockDropped(world, x,y,z, world.getBlockMetadata(x,y,z),
+    // 0);
+    // }
+    //
+    // @Override
+    // public void preHarvest(World world, int x, int y, int z) {
+    // }
+    //
+    // @Override
+    // public void postHarvest(World world, int x, int y, int z) {
+    // }
 }

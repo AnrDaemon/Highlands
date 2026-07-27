@@ -1,20 +1,21 @@
 package com.fabricator77.highlands;
 
-import com.fabricator77.highlands.api.HighlandsBiomes;
-import com.fabricator77.highlands.api.HighlandsBlocks;
 import java.io.File;
 
-import cpw.mods.fml.common.Loader;
-import fabricator77.multiworld.api.biomeregistry.BoPBiomeSupport;
-import com.fabricator77.highlands.integration.HighlandsCompatibilityManager;
-import com.fabricator77.highlands.integration.MultiWorldSupport;
 import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.world.WorldType;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.biome.WorldChunkManager;
-import net.minecraft.world.WorldType;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.config.Configuration;
+
+import com.fabricator77.highlands.api.HighlandsBiomes;
+import com.fabricator77.highlands.api.HighlandsBlocks;
+import com.fabricator77.highlands.integration.HighlandsCompatibilityManager;
+import com.fabricator77.highlands.integration.MultiWorldSupport;
+
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.Mod.EventHandler;
 import cpw.mods.fml.common.Mod.Instance;
@@ -23,9 +24,13 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
+import fabricator77.multiworld.api.biomeregistry.BoPBiomeSupport;
 
-@Mod(modid = "Highlands", name = "Highlands", version = "2.2.0",
-        dependencies = "after:Forestry;after:MineFactoryReloaded;after:Thaumcraft;after:BuildCraft|Transport")
+@Mod(
+    modid = "Highlands",
+    name = "Highlands",
+    version = "2.2.0",
+    dependencies = "after:Forestry;after:MineFactoryReloaded;after:Thaumcraft;after:BuildCraft|Transport")
 public class Highlands {
 
     public static String modid = "Highlands";
@@ -38,7 +43,7 @@ public class Highlands {
     @SidedProxy(clientSide = "highlands.CommonProxy", serverSide = "highlands.CommonProxy")
     public static CommonProxy proxy;
 
-    //Highlands Worldtypes
+    // Highlands Worldtypes
     public static WorldType HL;// = (WorldType) new WorldTypeHighlands("Highlands");
     public static WorldType HLLB;// = (WorldType) new WorldTypeHighlands("HighlandsLB");
 
@@ -64,8 +69,10 @@ public class Highlands {
 
     @EventHandler
     public void preInit(FMLPreInitializationEvent event) {
-        //new settings set-up
-        Configuration config = new Configuration(new File(event.getModConfigurationDirectory() + File.separator + "Highlands" + File.separator + "General.cfg"));
+        // new settings set-up
+        Configuration config = new Configuration(
+            new File(
+                event.getModConfigurationDirectory() + File.separator + "Highlands" + File.separator + "General.cfg"));
         config.load();
         Config.setUpConfig(config);
         config.save();
@@ -88,12 +95,12 @@ public class Highlands {
 
     @EventHandler
     public void load(FMLInitializationEvent event) {
-        //construct all variables
+        // construct all variables
         HighlandsBiomes.initBiomeArrays();
         Initializer.constructBiomes();
         Initializer.constructSettings();
 
-        //set up sub-biomes
+        // set up sub-biomes
         Initializer.setUpAllSubBiomes();
 
         new MultiWorldSupport();
@@ -101,7 +108,7 @@ public class Highlands {
             new BoPBiomeSupport();
         }
 
-        //register event manager
+        // register event manager
         MinecraftForge.TERRAIN_GEN_BUS.register(new HighlandsEventManager());
         MinecraftForge.EVENT_BUS.register(new HighlandsEventManager());
 
@@ -113,7 +120,7 @@ public class Highlands {
             WorldChunkManager.allowedBiomes.add(HighlandsBiomes.ocean2);
         }
 
-        //initiate all recipes and ore dictionary definitions
+        // initiate all recipes and ore dictionary definitions
         proxy.registerRenderers();
     }
 
@@ -124,12 +131,12 @@ public class Highlands {
 
         MapGenStructureConfig.postInit();
 
-        //BiomeDictionary PostInit
+        // BiomeDictionary PostInit
         HighlandsCompatibilityManager.registerBiomesForgeBiomeDict();
 
         GameRegistry.registerFuelHandler(new HighlandsFuelHandler());
 
-        //Forestry PostInit
+        // Forestry PostInit
         if (Loader.isModLoaded("Forestry")) {
             try {
                 HighlandsCompatibilityManager.registerBlocksForestry();
@@ -140,18 +147,18 @@ public class Highlands {
             }
         }
 
-//		//MFR PostInit
-//		if (Loader.isModLoaded("MineFactoryReloaded") ){
-//			try {
-//				HighlandsCompatibilityManager.registerBlocksMFR();
-//			}
-//			catch( Exception e ) {
-//				System.err.println("[Highlands] Failed to enable MFR compatibility because: ");
-//				e.printStackTrace();
-//			}
-//		}
-//
-        //Thaumcraft PostInit
+        // //MFR PostInit
+        // if (Loader.isModLoaded("MineFactoryReloaded") ){
+        // try {
+        // HighlandsCompatibilityManager.registerBlocksMFR();
+        // }
+        // catch( Exception e ) {
+        // System.err.println("[Highlands] Failed to enable MFR compatibility because: ");
+        // e.printStackTrace();
+        // }
+        // }
+        //
+        // Thaumcraft PostInit
         if (Loader.isModLoaded("Thaumcraft")) {
             try {
                 HighlandsCompatibilityManager.registerBlocksThaumcraft();
@@ -160,16 +167,16 @@ public class Highlands {
                 e.printStackTrace();
             }
         }
-//		
-//		//ATG PostInit
-//		if (Loader.isModLoaded("ATG")){
-//			try {
-//				HighlandsCompatibilityManager.registerBiomesATG();
-//			}
-//			catch( Exception e ) {
-//				System.err.println("[Highlands] Failed to enable ATG compatibility because: ");
-//				e.printStackTrace();
-//			}
-//		}
+        //
+        // //ATG PostInit
+        // if (Loader.isModLoaded("ATG")){
+        // try {
+        // HighlandsCompatibilityManager.registerBiomesATG();
+        // }
+        // catch( Exception e ) {
+        // System.err.println("[Highlands] Failed to enable ATG compatibility because: ");
+        // e.printStackTrace();
+        // }
+        // }
     }
 }
